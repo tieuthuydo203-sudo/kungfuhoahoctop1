@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kung Fu Hóa Học — Luyện đề Hóa 12</title>
+<meta name="description" content="Kung Fu Hóa Học: không gian luyện đề Hóa 12, học theo chủ đề, theo dõi tiến bộ, tích lũy sao và chinh phục cấp đai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff8ec;--paper:#fffdf7;--navy:#1d3557;--navy2:#16305a;--yellow:#ffd23f;--yellow2:#ffe89a;--mint:#b8f1cc;--pink:#ffd6e0;--sky:#cdeffd;--orange:#ff9f43;--red:#ef476f;--green:#06d6a0;--muted:#5b6b82;--line:#1d3557;--radius:22px;--shadow:0 5px 0 rgba(29,53,87,.9)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 0,#fff1c9 0 180px,transparent 181px),radial-gradient(circle at 92% 18%,#ffe0ea 0 140px,transparent 141px),var(--cream);color:var(--navy);padding-bottom:92px}
+h1,h2,h3,.font-cute{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 28px}
+.topbar{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
+.logo{width:54px;height:54px;flex:0 0 54px;border:3px solid var(--line);border-radius:18px;background:var(--yellow);display:grid;place-items:center;box-shadow:0 4px 0 var(--navy);font-family:"Baloo 2";font-weight:800;font-size:24px}
+.brand h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.05}
+.brand p{margin:2px 0 0;color:var(--muted);font-weight:600;font-size:14px}
+.card{background:var(--paper);border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.welcome{background:linear-gradient(135deg,var(--yellow) 0%,#ffe89a 58%,#fff3c4 100%)}
+.welcome h2{font-size:clamp(28px,7vw,44px);line-height:1.12;margin:4px 0 8px}
+.welcome p{font-size:16px;line-height:1.65;margin:0 0 14px;max-width:720px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--line);border-radius:999px;background:#fff;padding:5px 12px;font-weight:800;font-size:13px}
+.pill.yellow{background:var(--yellow)}.pill.mint{background:var(--mint)}.pill.pink{background:var(--pink)}.pill.sky{background:var(--sky)}
+.btn{appearance:none;border:3px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-family:"Baloo 2";font-weight:800;font-size:17px;padding:12px 20px;cursor:pointer;box-shadow:0 4px 0 var(--navy);transition:transform .08s,box-shadow .08s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.yellow{background:var(--yellow);color:var(--navy)}
+.btn.green{background:var(--green);color:#073b2d}
+.btn.red{background:var(--red);color:#fff}
+.btn.small{font-size:15px;padding:8px 14px;min-height:44px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.grid{display:grid;gap:14px}
+.grid.topics{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.grid.stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.topic{text-align:left;width:100%;cursor:pointer;background:var(--paper)}
+.topic .icon{font-size:34px;line-height:1}
+.topic h3{margin:8px 0 4px;font-size:23px}
+.topic p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+.topic.selected{outline:4px solid var(--orange);background:#fff6d8}
+label.field{display:block;font-weight:800;margin:12px 0 6px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:3px solid var(--line);border-radius:16px;background:#fff;padding:13px 14px;font-size:16px;color:var(--navy);outline:none}
+textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px var(--sky)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+.muted{color:var(--muted)} .small{font-size:13px} .center{text-align:center}
+.notice{border:3px dashed var(--line);border-radius:18px;background:#fff;padding:12px 14px;line-height:1.55}
+.notice.warn{background:#fff1f2}.notice.ok{background:#eafff5}
+.hidden{display:none!important}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,253,247,.96);border-top:3px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav .inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.navbtn{border:2.5px solid transparent;background:transparent;border-radius:16px;padding:8px 4px;font-family:"Baloo 2";font-weight:800;color:var(--navy);cursor:pointer;font-size:15px}
+.navbtn.active{background:var(--yellow);border-color:var(--line)}
+.quizhead{position:sticky;top:0;z-index:20;background:var(--cream);padding:10px 0}
+.timer{font-family:"Baloo 2";font-size:30px;font-weight:800}
+.timer.danger{color:var(--red)}
+.progress{height:16px;border:3px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.progress>i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--green) 0 14px,#35e0b2 14px 28px);width:0;transition:width .25s}
+.qtext{font-size:clamp(19px,4.8vw,25px);line-height:1.55;font-weight:700;margin:8px 0 16px;white-space:pre-wrap}
+.options{display:grid;gap:12px}
+.option{width:100%;text-align:left;border:3px solid var(--line);border-radius:18px;background:#fff;padding:15px 16px;font-size:17px;line-height:1.45;cursor:pointer;display:flex;gap:12px;align-items:flex-start;min-height:58px}
+.option .letter{flex:0 0 36px;width:36px;height:36px;border:2.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;background:var(--sky)}
+.option.selected{background:#fff3c4;outline:3px solid var(--orange)}
+.option.selected .letter{background:var(--yellow)}
+.option.correct{background:#eafff5}.option.wrong{background:#fff1f2}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:10px}
+.qnum{border:2.5px solid var(--line);background:#fff;border-radius:14px;min-height:46px;font-family:"Baloo 2";font-weight:800;cursor:pointer;position:relative}
+.qnum.done{background:var(--mint)} .qnum.current{outline:3px solid var(--orange)} .qnum.flagged:after{content:"⚑";position:absolute;top:-9px;right:-3px;color:var(--red);font-size:16px}
+.scorebig{font-family:"Baloo 2";font-size:clamp(52px,14vw,84px);font-weight:800;line-height:1}
+.stars{font-size:28px;letter-spacing:2px;color:#f5a623}
+.explain{border-left:6px solid var(--green);background:#f4fff9;border-radius:12px;padding:10px 12px;line-height:1.6;margin-top:10px}
+.explain.wrong{border-left-color:var(--red);background:#fff7f8}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:10px 9px;border-bottom:2px solid #e6ecf5;text-align:left;font-size:14px;vertical-align:top}
+th{background:var(--navy);color:#fff;font-family:"Baloo 2"}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow-x:auto;border:3px solid var(--line);border-radius:18px}
+.statnum{font-family:"Baloo 2";font-size:36px;font-weight:800;line-height:1}
+.chartbox{overflow-x:auto}
+.chartbox svg{min-width:320px;width:100%;height:auto;display:block}
+.rank1{background:#fff3c4;font-weight:800}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:18px}
+@media(max-width:560px){.card{padding:15px}.btn{width:100%}.row .btn{width:auto}.bottomnav .inner{gap:4px}.navbtn{font-size:13px;padding:8px 2px}.timer{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">KF</div>
+    <div class="brand"><h1>Kung Fu Hóa Học</h1><p>Luyện đề Hóa 12 · Học chắc từng chiêu</p></div>
+  </header>
+
+  <!-- HOME -->
+  <main id="view-home">
+    <section class="card welcome">
+      <span class="pill">Môn Hóa · Lớp 12</span>
+      <h2>Chào mừng em đến với Kung Fu Hóa Học!</h2>
+      <p>Đây là không gian luyện đề dành riêng cho môn Hóa, nơi em học theo từng chủ đề, rèn tốc độ làm bài, đọc giải thích để tự sửa lỗi và nhìn thấy tiến bộ của mình qua từng lượt luyện. Mỗi câu đúng là một ngôi sao, tích lũy đủ sao em sẽ chinh phục các cấp đai mới. Hãy chọn một chiêu, bắt đầu luyện tập và trở thành cao thủ Hóa học nhé!</p>
+      <button class="btn primary" onclick="document.getElementById('bai-co-giao').scrollIntoView({behavior:'smooth'})">Xem bài cô giao</button>
+      <span id="modePill" class="pill sky" style="margin-left:8px">Đang kiểm tra kết nối lưu điểm…</span>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Thông tin học sinh</h2>
+      <div class="row">
+        <div><label class="field" for="studentName">Họ và tên</label><input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name"></div>
+        <div><label class="field" for="studentClass">Lớp</label><input id="studentClass" type="text" placeholder="Ví dụ: 12A1"></div>
+      </div>
+      <p class="muted small">Em nhập đúng họ tên và lớp để cô theo dõi tiến bộ, tổng sao và xếp hạng tuần nhé.</p>
+      <div id="mySummary" class="notice hidden"></div>
+    </section>
+
+    <section id="bai-co-giao">
+      <h2 style="font-size:30px;margin:20px 4px 4px">Bài cô giao</h2>
+      <p class="muted" style="margin:0 4px 8px">Các bài cô giao cho lớp của em. Bấm vào bài để làm, nộp xong em sẽ thấy điểm và số sao.</p>
+      <div id="assignmentList"><p class="notice">Đang tải danh sách bài cô giao…</p></div>
+    </section>
+
+    <section id="chon-chieu">
+      <h2 style="font-size:30px;margin:20px 4px 4px">Luyện tự do</h2>
+      <p class="muted" style="margin:0 4px 8px">Mỗi lượt làm là một đề mới. Em có thể luyện lại nhiều lần để nâng cấp đai.</p>
+      <div class="grid topics" id="topicGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Thiết lập bài luyện</h2>
+      <div class="row">
+        <div><label class="field" for="numQuestions">Số câu</label>
+          <select id="numQuestions"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+        <div><label class="field" for="timeLimit">Thời gian</label>
+          <select id="timeLimit"><option value="5">5 phút</option><option value="10">10 phút</option><option value="15" selected>15 phút</option><option value="20">20 phút</option><option value="30">30 phút</option><option value="45">45 phút</option></select></div>
+      </div>
+      <p id="setupNote" class="muted"></p>
+      <button class="btn yellow" id="startBtn" style="font-size:20px">Vào luyện ngay</button>
+    </section>
+  </main>
+
+  <!-- QUIZ -->
+  <main id="view-quiz" class="hidden">
+    <div class="quizhead">
+      <div class="row" style="align-items:center">
+        <div><span class="pill yellow" id="quizTopic">Chiêu</span><div class="muted" id="doneText" style="font-weight:800;margin-top:6px">Đã làm 0/10 câu</div></div>
+        <div style="text-align:right;flex:0 0 auto"><div class="small muted" style="font-weight:800">Thời gian còn lại</div><div class="timer" id="timerText">15:00</div></div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    </div>
+    <section class="card">
+      <div class="row" style="align-items:center">
+        <span class="pill sky" id="qCounter">Câu 1/10</span>
+        <button class="btn small" id="flagBtn" style="flex:0 0 auto">⚑ Đánh dấu</button>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="prevBtn">← Câu trước</button>
+        <button class="btn primary" id="nextBtn">Câu tiếp →</button>
+      </div>
+    </section>
+    <section class="card">
+      <h3 style="margin-top:0">Danh sách câu hỏi</h3>
+      <p class="muted small">Bấm vào số để nhảy tới câu. Ô xanh là đã làm, cờ đỏ là câu em đánh dấu để xem lại.</p>
+      <div class="qgrid" id="qGrid"></div>
+      <button class="btn red" id="submitBtn" style="margin-top:16px;font-size:19px">Nộp bài</button>
+      <button class="btn" id="quitBtn" style="margin-top:10px">Thoát bài luyện</button>
+    </section>
+  </main>
+
+  <!-- RESULT -->
+  <main id="view-result" class="hidden">
+    <section class="card center">
+      <span class="pill mint">Hoàn thành bài luyện</span>
+      <div class="scorebig"><span id="resultScore">0</span><span style="font-size:.45em;color:var(--muted)">/10</span></div>
+      <div class="stars" id="resultStars"></div>
+      <p id="resultSummary" style="font-size:17px;line-height:1.6"></p>
+      <p id="saveStatus" class="notice"></p>
+      <div class="row">
+        <button class="btn yellow" id="retryBtn">Làm lại đề mới</button>
+        <button class="btn green" id="redoWrongBtn">Ôn lại câu sai</button>
+        <button class="btn" onclick="showView('home')">Về trang chủ</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0">Giải thích để tự học</h2>
+      <div class="row" role="group" aria-label="Lọc câu">
+        <button class="btn small filterBtn" data-filter="all">Tất cả</button>
+        <button class="btn small filterBtn" data-filter="wrong">Câu sai</button>
+        <button class="btn small filterBtn" data-filter="correct">Câu đúng</button>
+      </div>
+      <div id="explainList"></div>
+    </section>
+  </main>
+
+  <!-- XẾP HẠNG SAO (HỌC SINH) -->
+  <main id="view-ranking" class="hidden">
+    <section class="card">
+      <h2 style="margin-top:0;font-size:30px">Xếp hạng sao</h2>
+      <p class="muted">Làm bài cô giao và luyện tự do để tích sao, leo cấp đai và đua hạng với các bạn nhé!</p>
+      <div id="myRankSummary" class="notice">Đang tải…</div>
+      <button class="btn primary" id="reloadRankBtn" style="margin-top:12px">Tải dữ liệu mới</button>
+    </section>
+    <section class="card"><h2 style="margin-top:0">Xếp hạng tuần này</h2><div class="tablewrap" id="rankWeekTable"></div></section>
+    <section class="card"><h2 style="margin-top:0">Xếp hạng tổng</h2><div class="tablewrap" id="rankAllTable"></div></section>
+  </main>
+
+  <!-- PIN GIÁO VIÊN -->
+  <main id="view-pin" class="hidden">
+    <section class="card center" style="max-width:480px;margin:24px auto">
+      <span class="pill yellow">Khu vực giáo viên</span>
+      <h2 id="pinTitle">Nhập mã PIN giáo viên</h2>
+      <p class="muted" id="pinNote">Chỉ giáo viên mới vào được phần giao bài, biểu đồ và cài đặt.</p>
+      <label class="field" for="pinInput" style="text-align:left">Mã PIN (4–8 số)</label>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+      <div id="pinConfirmWrap" class="hidden">
+        <label class="field" for="pinConfirm" style="text-align:left">Nhập lại mã PIN</label>
+        <input id="pinConfirm" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+      </div>
+      <p id="pinStatus" class="notice" style="margin-top:12px"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="pinSubmitBtn">Vào giao diện giáo viên</button>
+        <button class="btn" onclick="showView('home')">Quay lại</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- GIÁO VIÊN: GIAO BÀI -->
+  <main id="view-teacher" class="hidden">
+    <section class="card">
+      <span class="pill yellow">Giao diện giáo viên</span>
+      <h2 style="font-size:30px;margin:10px 0 4px">Giao bài cho học sinh</h2>
+      <p class="muted">Cô tạo bài, bấm đăng, học sinh mở link sẽ thấy bài trong mục “Bài cô giao” và làm ngay. Điểm và sao tự về biểu đồ của cô.</p>
+      <div class="row">
+        <button class="btn yellow" id="newAssignBtn">+ Tạo bài giao mới</button>
+        <button class="btn" id="reloadAssignBtn">Tải danh sách mới</button>
+        <button class="btn" id="teacherLogoutBtn">Thoát giáo viên</button>
+      </div>
+      <p id="teacherStatus" class="notice" style="margin-top:12px">Đang tải danh sách bài đã giao…</p>
+      <div id="teacherAssignList"></div>
+    </section>
+
+    <section class="card hidden" id="assignFormCard">
+      <h2 style="margin-top:0" id="assignFormTitle">Tạo bài giao mới</h2>
+      <label class="field" for="asTitle">Tên bài</label>
+      <input id="asTitle" type="text" placeholder="Ví dụ: Bài tập Ester tuần này">
+      <div class="row">
+        <div><label class="field" for="asClass">Lớp (để trống = mọi lớp)</label><input id="asClass" type="text" placeholder="Ví dụ: 12A1"></div>
+        <div><label class="field" for="asDeadline">Hạn nộp (không bắt buộc)</label><input id="asDeadline" type="datetime-local"></div>
+        <div><label class="field" for="asMinutes">Thời gian làm (phút)</label>
+          <select id="asMinutes"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></div>
+      </div>
+      <label class="field" for="asSource">Nguồn câu hỏi</label>
+      <select id="asSource">
+        <option value="bank">Lấy từ ngân hàng câu hỏi có sẵn</option>
+        <option value="custom">Đề của cô (dán câu hỏi hoặc nhập file CSV)</option>
+      </select>
+      <div id="bankSourceBox">
+        <div class="row">
+          <div><label class="field" for="asTopic">Chủ đề</label>
+            <select id="asTopic"><option value="E">Ester</option><option value="A">Amine – amino acid – protein</option><option value="D">Điện hóa</option><option value="M">Tổng hợp cả 3 chủ đề</option></select></div>
+          <div><label class="field" for="asCount">Số câu</label>
+            <select id="asCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+        </div>
+        <p class="muted small">Mỗi học sinh nhận đề xáo trộn thứ tự câu và đáp án riêng.</p>
+      </div>
+      <div id="customSourceBox" class="hidden">
+        <p class="muted">Cô dán câu hỏi theo mẫu dưới đây. Mỗi câu cách nhau một dòng trống. Đáp án ghi <b>Đáp án: B</b>, giải thích không bắt buộc nhưng nên có để học sinh tự học.</p>
+        <div class="notice" style="white-space:pre-wrap;font-size:14px">Ester CH3COOC2H5 có tên là gì?
+A. Methyl acetate
+B. Ethyl acetate
+C. Ethyl methanoate
+D. Methyl ethanoate
+Đáp án: B
+Giải thích: Gốc acid là acetate, gốc alcohol là ethyl.</div>
+        <label class="field" for="asQuestionsText">Dán câu hỏi của cô vào đây</label>
+        <textarea id="asQuestionsText" style="min-height:180px" placeholder="Câu hỏi 1...&#10;A. ...&#10;B. ...&#10;C. ...&#10;D. ...&#10;Đáp án: A&#10;Giải thích: ..."></textarea>
+        <label class="field" for="asCsvFile">Hoặc nhập file CSV (cột: Câu hỏi, A, B, C, D, Đáp án, Giải thích)</label>
+        <input id="asCsvFile" type="file" accept=".csv,text/csv">
+        <button class="btn yellow" id="previewQuestionsBtn" style="margin-top:12px">Xem trước và kiểm tra câu hỏi</button>
+        <div id="questionPreview" style="margin-top:12px"></div>
+      </div>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:800">
+        <input id="asPublished" type="checkbox" checked style="width:auto"> Đăng ngay cho học sinh thấy
+      </label>
+      <p id="assignFormStatus" class="notice" style="margin-top:12px"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="saveAssignBtn">Lưu bài giao</button>
+        <button class="btn" id="cancelAssignBtn">Hủy</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHARTS / TEACHER -->
+  <main id="view-chart" class="hidden">
+    <section class="card">
+      <h2 style="margin-top:0;font-size:30px">Biểu đồ tiến bộ</h2>
+      <p class="muted">Cô xem tổng quan lớp, phân bố theo mốc điểm, tiến bộ của từng học sinh, tổng sao, cấp đai và xếp hạng tuần.</p>
+      <div class="row">
+        <div><label class="field" for="filterClass">Lọc theo lớp</label><input id="filterClass" type="text" placeholder="Để trống = tất cả lớp"></div>
+        <div><label class="field" for="filterAssign">Lọc theo bài giao</label><select id="filterAssign"><option value="">Tất cả bài + luyện tự do</option><option value="__free">Chỉ luyện tự do</option></select></div>
+        <div style="flex:0 0 auto;align-self:end"><button class="btn primary" id="reloadChartBtn">Tải dữ liệu mới</button></div>
+      </div>
+      <p id="chartStatus" class="notice" style="margin-top:12px">Chưa tải dữ liệu.</p>
+    </section>
+    <section class="grid stats" id="statCards"></section>
+    <section class="card"><h2 style="margin-top:0">Phân bố theo mốc điểm</h2><div class="chartbox" id="distChart"></div></section>
+    <section class="card">
+      <h2 style="margin-top:0">Tiến bộ của từng học sinh</h2>
+      <label class="field" for="studentSelect">Chọn học sinh</label>
+      <select id="studentSelect"></select>
+      <div class="chartbox" id="progressChart" style="margin-top:12px"></div>
+      <div id="studentDetail"></div>
+    </section>
+    <section class="card"><h2 style="margin-top:0">Tổng sao và cấp đai</h2><div class="tablewrap" id="starsTable"></div></section>
+    <section class="card"><h2 style="margin-top:0">Xếp hạng tuần này</h2><p class="muted small">Tính từ thứ Hai đến Chủ nhật, xếp theo tổng sao trong tuần, rồi đến điểm trung bình.</p><div class="tablewrap" id="weekTable"></div></section>
+    <section class="card"><h2 style="margin-top:0">Lịch sử lượt làm gần nhất</h2><div class="tablewrap" id="historyTable"></div></section>
+  </main>
+
+  <!-- SETTINGS -->
+  <main id="view-settings" class="hidden">
+    <section class="card">
+      <h2 style="margin-top:0;font-size:30px">Cài đặt cho giáo viên</h2>
+      <p>Trang này chỉ dành cho cô. Học sinh chỉ cần mở link, nhập họ tên và lớp rồi làm bài, <b>không cần đăng nhập</b>.</p>
+      <div class="notice">
+        <b>Để kết quả của cả lớp lưu chung:</b> cô dán cấu hình Firebase của cô vào ô dưới đây <b>một lần trên máy của cô</b>, rồi bấm “Lưu cấu hình” và “Kiểm tra kết nối”. Cấu hình chỉ lưu trong trình duyệt này, không nằm sẵn trong file.
+        <br><br>
+        <b>Lưu ý quan trọng:</b> học sinh làm bài trên máy của các em, nên để máy học sinh gửi được điểm về, cấu hình cần có trong link gửi cho học sinh. Cách đơn giản nhất cho lớp học: sau khi lưu cấu hình, bấm <b>“Tạo link cho học sinh”</b> ở dưới, trang sẽ tạo một link có kèm mã lớp; cô gửi link đó cho học sinh. Học sinh mở link là làm bài và điểm tự gửi về. Mã lớp chỉ chứa địa chỉ cơ sở dữ liệu, không chứa mật khẩu.
+      </div>
+      <label class="field" for="configText">Dán cấu hình Firebase (firebaseConfig)</label>
+      <textarea id="configText" placeholder='Ví dụ:&#10;const firebaseConfig = {&#10;  apiKey: "...",&#10;  authDomain: "...",&#10;  databaseURL: "https://...firebasedatabase.app",&#10;  projectId: "...",&#10;  storageBucket: "...",&#10;  messagingSenderId: "...",&#10;  appId: "..."&#10;};'></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="saveConfigBtn">Lưu cấu hình</button>
+        <button class="btn yellow" id="testConfigBtn">Kiểm tra kết nối</button>
+        <button class="btn" id="clearConfigBtn">Xóa cấu hình</button>
+      </div>
+      <p id="configStatus" class="notice" style="margin-top:12px">Chưa có cấu hình. Trang đang ở chế độ luyện tập trên máy này: điểm chỉ lưu trong trình duyệt hiện tại.</p>
+      <label class="field" for="studentLink">Link gửi cho học sinh</label>
+      <input id="studentLink" type="text" readonly placeholder="Lưu cấu hình xong bấm nút tạo link ở dưới">
+      <div class="row" style="margin-top:12px">
+        <button class="btn green" id="makeLinkBtn">Tạo link cho học sinh</button>
+        <button class="btn" id="copyLinkBtn">Sao chép link</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Quy tắc Firebase cho bản v4</h2>
+      <p class="muted">Để giao bài và mã PIN hoạt động, cô cập nhật quy tắc trong Firebase: vào <b>Realtime Database</b> → thẻ <b>“Règles”</b> → xóa quy tắc cũ, dán bộ quy tắc dưới đây → bấm <b>“Publier”</b>.</p>
+      <div class="notice" style="white-space:pre-wrap;font-size:13px" id="rulesBox">{
+  "rules": {
+    "kungfuhoa": {
+      "attempts": { ".read": true, ".write": true, ".indexOn": ["ts"] },
+      "assignments": { ".read": true, ".write": true },
+      "settings": { ".read": true, ".write": true }
+    },
+    ".read": false,
+    ".write": false
+  }
+}</div>
+      <button class="btn yellow" id="copyRulesBtn">Sao chép quy tắc</button>
+      <p class="notice warn" style="margin-top:12px"><b>Nói thật với cô:</b> mã PIN là cổng nhẹ cho lớp học, không phải bảo mật mạnh, vì đây là trang tĩnh và quy tắc đang mở cho học sinh gửi điểm không cần đăng nhập. Học sinh rành công nghệ có thể vòng qua PIN. Bản này hợp cho luyện tập, giao bài thường ngày, không hợp cho kiểm tra tính điểm cao hay thi thật.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Sao lưu và dọn dữ liệu</h2>
+      <p class="muted">Xuất CSV để cô lưu bản sao lưu trên máy. Dọn dữ liệu cũ giúp cơ sở dữ liệu nhẹ và tải biểu đồ nhanh hơn.</p>
+      <div class="row">
+        <button class="btn yellow" id="exportCsvBtn">Xuất CSV kết quả</button>
+      </div>
+      <label class="field" for="cleanupDate">Xóa các lượt làm trước ngày</label>
+      <div class="row">
+        <input id="cleanupDate" type="date">
+        <button class="btn red" id="cleanupBtn" style="flex:0 0 auto">Dọn dữ liệu cũ</button>
+      </div>
+      <p id="cleanupStatus" class="notice" style="margin-top:12px">Chưa dọn dữ liệu.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Hướng dẫn lấy cấu hình Firebase</h2>
+      <ol style="line-height:1.75;padding-left:22px">
+        <li>Vào <b>console.firebase.google.com</b>, đăng nhập bằng tài khoản Google của cô.</li>
+        <li>Bấm <b>“Créer un projet”</b> (Tạo dự án), đặt tên dự án rồi bấm <b>“Continuer”</b> đến khi tạo xong.</li>
+        <li>Trong dự án, bấm biểu tượng <b>&lt;/&gt;</b> để thêm ứng dụng web, đặt tên rồi bấm <b>“Enregistrer l’application”</b>. Firebase sẽ hiện đoạn <b>firebaseConfig</b>, cô sao chép cả đoạn đó.</li>
+        <li>Ở menu bên trái, chọn <b>“Créer”</b> → <b>“Realtime Database”</b> → bấm <b>“Créer une base de données”</b>.</li>
+        <li>Chọn vị trí máy chủ gần Việt Nam, chọn <b>“Démarrer en mode test”</b> (chế độ thử nghiệm) rồi bấm <b>“Activer”</b>.</li>
+        <li>Sau khi tạo xong, vào thẻ <b>“Règles”</b> (Quy tắc) và dán bộ quy tắc trong file hướng dẫn đi kèm, rồi bấm <b>“Publier”</b>.</li>
+        <li>Quay lại trang này, dán <b>firebaseConfig</b> vào ô trên, bấm <b>“Lưu cấu hình”</b> rồi <b>“Kiểm tra kết nối”</b>.</li>
+      </ol>
+      <p class="notice warn"><b>Về quyền truy cập:</b> để học sinh gửi điểm không cần đăng nhập, quy tắc cần cho phép ghi vào nhánh <b>kungfuhoa</b>. Điều này nghĩa là ai có link cũng có thể gửi một lượt làm. Với lớp học thì chấp nhận được, nhưng cô không nên đăng link kèm mã lớp ở nơi công khai, và nên xuất CSV sao lưu định kỳ.</p>
+    </section>
+  </main>
+
+  <footer>Kung Fu Hóa Học · Luyện đều mỗi ngày, đai lên từng tuần<br><button id="teacherEntryBtn" style="background:none;border:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px">Giáo viên</button></footer>
+</div>
+
+<nav class="bottomnav" aria-label="Điều hướng chính"><div class="inner">
+  <button class="navbtn active" data-view="home">Trang chủ</button>
+  <button class="navbtn" data-view="ranking">Xếp hạng sao</button>
+  <button class="navbtn teacher-only hidden" data-view="teacher">Giao bài</button>
+  <button class="navbtn teacher-only hidden" data-view="chart">Biểu đồ</button>
+  <button class="navbtn teacher-only hidden" data-view="settings">Cài đặt</button>
+</div></nav>
+
+<script>
+"use strict";
+/* ================= NGÂN HÀNG CÂU HỎI HÓA 12 =================
+   t: mã chủ đề (E=Ester, A=Amine–amino acid–protein, D=Điện hóa)
+   q: câu hỏi, o: 4 phương án, a: chỉ số đáp án đúng (0-3), x: giải thích */
+const QUESTIONS=[
+/* ---- ESTER ---- */
+{t:"E",q:"Công thức cấu tạo của ethyl acetate là",o:["CH3COOC2H5","C2H5COOCH3","CH3COOCH3","HCOOC2H5"],a:0,x:"Ethyl acetate là ester của acetic acid (CH3COOH) với ethanol (C2H5OH): CH3COOC2H5. Phần trước COO là gốc acid, phần sau COO là gốc alcohol."},
+{t:"E",q:"Thủy phân ester trong môi trường acid có đặc điểm nào sau đây?",o:["Là phản ứng một chiều, tạo muối carboxylate","Là phản ứng thuận nghịch, tạo carboxylic acid và alcohol","Không cần nước","Tạo glycerol và xà phòng"],a:1,x:"Thủy phân ester trong acid là phản ứng thuận nghịch: RCOOR' + H2O ⇌ RCOOH + R'OH. Acid đóng vai trò xúc tác. Ngược lại, thủy phân trong kiềm (xà phòng hóa) là phản ứng một chiều."},
+{t:"E",q:"Xà phòng hóa ethyl acetate bằng dung dịch sodium hydroxide thu được sản phẩm nào?",o:["Sodium acetate và ethanol","Acetic acid và sodium ethoxide","Sodium acetate và nước","Ethanol và sodium carbonate"],a:0,x:"CH3COOC2H5 + NaOH → CH3COONa + C2H5OH. Sản phẩm là muối sodium acetate và ethanol. Đây là phản ứng xà phòng hóa, xảy ra một chiều."},
+{t:"E",q:"Ester HCOOCH3 có tên gọi là",o:["Methyl acetate","Methyl methanoate","Ethyl methanoate","Methyl ethanoate"],a:1,x:"HCOOCH3: gốc acid là methanoate (HCOO–), gốc alcohol là methyl (–CH3) nên tên là methyl methanoate. Lưu ý methyl acetate là CH3COOCH3."},
+{t:"E",q:"Thủy phân vinyl acetate (CH3COOCH=CH2) trong môi trường acid thu được",o:["Acetic acid và vinyl alcohol bền","Acetic acid và acetaldehyde","Ethanol và acetic acid","Acetic acid và ethylene glycol"],a:1,x:"CH3COOCH=CH2 + H2O → CH3COOH + CH3CHO. Alcohol CH2=CH–OH không bền, chuyển hóa ngay thành acetaldehyde (CH3CHO). Đây là điểm đặc biệt của ester của enol."},
+{t:"E",q:"Triolein là chất béo có đặc điểm nào sau đây?",o:["Chứa gốc acid béo no nên là chất rắn","Chứa gốc oleic acid không no nên thường ở thể lỏng","Là ester của ethylene glycol","Tan tốt trong nước"],a:1,x:"Triolein là triester của glycerol với oleic acid (C17H33COOH), acid béo không no có một nối đôi C=C, vì vậy triolein thường ở thể lỏng (dầu). Chất béo chứa nhiều gốc no như tristearin thì ở thể rắn."},
+{t:"E",q:"Ester nào sau đây có mùi chuối chín, thường dùng làm hương liệu?",o:["Ethyl acetate","Isoamyl acetate","Methyl salicylate","Benzyl acetate"],a:1,x:"Isoamyl acetate (CH3COOCH2CH2CH(CH3)2) có mùi chuối chín. Ethyl acetate có mùi thơm của sơn móng tay, methyl salicylate có mùi dầu gió, benzyl acetate có mùi hoa nhài."},
+{t:"E",q:"Số đồng phân ester ứng với công thức phân tử C4H8O2 là",o:["2","3","4","5"],a:2,x:"C4H8O2 có 4 đồng phân ester: HCOOCH2CH2CH3, HCOOCH(CH3)2, CH3COOC2H5 và C2H5COOCH3. Cách đếm: chia 4 carbon cho phần acid và phần alcohol theo các cách 1+3, 2+2, 3+1, chú ý gốc propyl có 2 dạng."},
+{t:"E",q:"Xà phòng hóa hoàn toàn 0,10 mol ethyl acetate cần vừa đủ bao nhiêu gam sodium hydroxide?",o:["2,0 gam","4,0 gam","8,0 gam","0,4 gam"],a:1,x:"CH3COOC2H5 + NaOH → CH3COONa + C2H5OH. Tỉ lệ mol 1:1 nên n(NaOH) = 0,10 mol. m = 0,10 × 40 = 4,0 gam."},
+{t:"E",q:"Poly(ethylene terephthalate) — PET — được điều chế từ cặp chất nào sau đây?",o:["Terephthalic acid và ethylene glycol","Acetic acid và ethanol","Adipic acid và hexamethylenediamine","Phenol và formaldehyde"],a:0,x:"PET là polyester tạo thành từ phản ứng trùng ngưng giữa terephthalic acid (HOOC–C6H4–COOH) và ethylene glycol (HO–CH2CH2–OH), giải phóng nước. Adipic acid + hexamethylenediamine tạo nilon-6,6."},
+/* ---- AMINE – AMINO ACID – PROTEIN ---- */
+{t:"A",q:"Công thức cấu tạo của aniline là",o:["C6H5NH2","C6H5OH","CH3NH2","C6H5NO2"],a:0,x:"Aniline là amine thơm: vòng benzene gắn nhóm –NH2, công thức C6H5NH2. C6H5OH là phenol, CH3NH2 là methylamine, C6H5NO2 là nitrobenzene."},
+{t:"A",q:"Dãy nào sau đây sắp xếp đúng tính base tăng dần?",o:["Aniline < ammonia < methylamine < dimethylamine","Dimethylamine < methylamine < ammonia < aniline","Ammonia < aniline < dimethylamine < methylamine","Methylamine < dimethylamine < aniline < ammonia"],a:0,x:"Nhóm alkyl đẩy electron làm tăng tính base: dimethylamine > methylamine > ammonia. Vòng benzene hút electron của –NH2 nên aniline có tính base yếu nhất. Thứ tự tăng dần: aniline < ammonia < methylamine < dimethylamine."},
+{t:"A",q:"Nhỏ nước bromine vào dung dịch aniline, hiện tượng quan sát được là",o:["Dung dịch chuyển màu xanh","Xuất hiện kết tủa trắng","Có khí thoát ra","Dung dịch mất màu hoàn toàn, không có kết tủa"],a:1,x:"Aniline phản ứng với nước bromine tạo kết tủa trắng 2,4,6-tribromoaniline: C6H5NH2 + 3Br2 → C6H2Br3NH2↓ + 3HBr. Nhóm –NH2 hoạt hóa vòng benzene mạnh nên thế bromine dễ dàng ở vị trí ortho và para."},
+{t:"A",q:"Nhận xét nào sau đây đúng về methylamine?",o:["Là chất lỏng, không mùi","Là chất khí, mùi khai như ammonia, tan tốt trong nước","Không tan trong nước","Không phản ứng với hydrochloric acid"],a:1,x:"Methylamine (CH3NH2) là chất khí ở điều kiện thường, mùi khai tương tự ammonia, tan tốt trong nước và có tính base nên phản ứng được với hydrochloric acid tạo muối methylammonium chloride."},
+{t:"A",q:"Glycine có công thức cấu tạo là",o:["H2N–CH2–COOH","CH3–CH(NH2)–COOH","H2N–CH2–CH2–COOH","HOOC–CH2–CH(NH2)–COOH"],a:0,x:"Glycine là amino acid đơn giản nhất: H2N–CH2–COOH. CH3–CH(NH2)–COOH là alanine, HOOC–CH2–CH(NH2)–COOH là aspartic acid."},
+{t:"A",q:"Amino acid có tính chất hóa học đặc trưng nào sau đây?",o:["Chỉ có tính acid","Chỉ có tính base","Vừa có tính acid, vừa có tính base (lưỡng tính)","Không phản ứng với acid và base"],a:2,x:"Phân tử amino acid chứa cả nhóm –NH2 (tính base) và nhóm –COOH (tính acid) nên có tính lưỡng tính: phản ứng được với cả acid mạnh và base mạnh. Trong dung dịch, amino acid thường tồn tại ở dạng ion lưỡng cực."},
+{t:"A",q:"Liên kết peptide là liên kết nào sau đây?",o:["–CO–NH– giữa hai đơn vị amino acid","–COO– giữa acid và alcohol","–O– giữa hai vòng glucose","–S–S– giữa hai chuỗi protein"],a:0,x:"Liên kết peptide là liên kết –CO–NH– hình thành giữa nhóm –COOH của amino acid này với nhóm –NH2 của amino acid kia, giải phóng một phân tử nước. Đây là liên kết tạo nên chuỗi polypeptide và protein."},
+{t:"A",q:"Nhỏ dung dịch copper(II) sulfate vào dung dịch protein trong môi trường kiềm (phản ứng màu biuret), hiện tượng là",o:["Xuất hiện kết tủa vàng","Dung dịch chuyển màu tím","Có khí thoát ra","Dung dịch chuyển màu đỏ gạch"],a:1,x:"Protein có từ hai liên kết peptide trở lên phản ứng với Cu(OH)2 trong môi trường kiềm tạo phức màu tím — phản ứng màu biuret, dùng để nhận biết protein. Màu đỏ gạch là của Cu2O trong phản ứng với glucose."},
+{t:"A",q:"Amine bậc một là amine mà nguyên tử nitrogen liên kết trực tiếp với",o:["Một nguyên tử carbon","Hai nguyên tử carbon","Ba nguyên tử carbon","Một nguyên tử hydrogen duy nhất"],a:0,x:"Bậc của amine bằng số nguyên tử carbon liên kết trực tiếp với nguyên tử nitrogen. Amine bậc một: nitrogen gắn với 1 carbon (ví dụ CH3NH2, C6H5NH2); bậc hai gắn 2 carbon; bậc ba gắn 3 carbon."},
+{t:"A",q:"Dung dịch methylamine trong nước làm quỳ tím chuyển sang màu nào?",o:["Đỏ","Xanh","Không đổi màu","Vàng"],a:1,x:"Methylamine có tính base: CH3NH2 + H2O ⇌ CH3NH3+ + OH–. Dung dịch có môi trường base nên làm quỳ tím hóa xanh và phenolphthalein hóa hồng."},
+/* ---- ĐIỆN HÓA ---- */
+{t:"D",q:"Trong pin điện hóa Zn–Cu, quá trình xảy ra ở anode là",o:["Zn2+ + 2e– → Zn","Zn → Zn2+ + 2e–","Cu2+ + 2e– → Cu","Cu → Cu2+ + 2e–"],a:1,x:"Trong pin Zn–Cu, zinc hoạt động hóa học mạnh hơn nên bị oxi hóa ở anode: Zn → Zn2+ + 2e–. Electron đi qua dây dẫn từ anode (Zn) sang cathode (Cu), nơi Cu2+ nhận electron: Cu2+ + 2e– → Cu."},
+{t:"D",q:"Biết E°(Zn2+/Zn) = –0,76 V và E°(Cu2+/Cu) = +0,34 V. Suất điện động chuẩn của pin Zn–Cu là",o:["0,42 V","1,10 V","–1,10 V","1,44 V"],a:1,x:"E°pin = E°(cathode) – E°(anode) = 0,34 – (–0,76) = 1,10 V. Cathode là điện cực có thế điện cực chuẩn lớn hơn (Cu), anode là điện cực có thế nhỏ hơn (Zn)."},
+{t:"D",q:"Trong pin điện hóa Zn–Cu, quá trình xảy ra ở cathode là",o:["Zn → Zn2+ + 2e–","Cu → Cu2+ + 2e–","Cu2+ + 2e– → Cu","2H2O + 2e– → H2 + 2OH–"],a:2,x:"Cathode là nơi xảy ra quá trình khử. Trong pin Zn–Cu, cathode là thanh copper, ion Cu2+ trong dung dịch nhận electron bám thành kim loại copper: Cu2+ + 2e– → Cu."},
+{t:"D",q:"Vai trò của cầu muối trong pin điện hóa là",o:["Dẫn electron giữa hai điện cực","Cân bằng điện tích trong hai dung dịch điện cực","Tăng suất điện động của pin","Ngăn phản ứng xảy ra"],a:1,x:"Cầu muối chứa ion di chuyển vào hai dung dịch để cân bằng điện tích, giúp mạch điện kín và pin hoạt động liên tục. Electron đi qua dây dẫn bên ngoài, không đi qua cầu muối."},
+{t:"D",q:"Điện phân dung dịch copper(II) sulfate với điện cực graphite, sản phẩm thu được ở anode là",o:["Copper kim loại","Khí oxygen","Khí hydrogen","Khí sulfur dioxide"],a:1,x:"Ở anode (cực dương, graphite trơ), nước bị oxi hóa: 2H2O → O2 + 4H+ + 4e– nên thu được khí oxygen. Ở cathode, Cu2+ bị khử thành copper kim loại bám vào điện cực."},
+{t:"D",q:"Khi mạ copper lên một chiếc chìa khóa bằng phương pháp điện phân, chìa khóa phải được nối với",o:["Cực dương (anode)","Cực âm (cathode)","Cầu muối","Không cần nối điện"],a:1,x:"Vật cần mạ đóng vai trò cathode (cực âm), nơi ion Cu2+ nhận electron và bám thành lớp copper: Cu2+ + 2e– → Cu. Thanh copper nguyên chất làm anode, tan dần bổ sung Cu2+ cho dung dịch."},
+{t:"D",q:"Gắn các khối zinc vào vỏ tàu bằng thép để chống ăn mòn là ứng dụng của phương pháp nào?",o:["Bảo vệ bề mặt bằng sơn","Bảo vệ điện hóa bằng anode hi sinh","Cách li kim loại với môi trường","Dùng hợp kim không gỉ"],a:1,x:"Zinc hoạt động hóa học mạnh hơn iron nên đóng vai trò anode hi sinh: zinc bị oxi hóa thay cho thép, thép trở thành cathode và được bảo vệ. Khi zinc bị ăn mòn hết phải thay khối mới."},
+{t:"D",q:"Điện phân dung dịch copper(II) sulfate với anode bằng copper, cường độ dòng điện 2,0 A trong 965 giây. Khối lượng copper bám ở cathode là (F = 96500 C/mol)",o:["0,32 gam","0,64 gam","1,28 gam","6,4 gam"],a:1,x:"Theo định luật Faraday: m = (M × I × t)/(n × F) = (64 × 2,0 × 965)/(2 × 96500) = 0,64 gam. Với Cu2+ + 2e– → Cu nên n = 2."},
+{t:"D",q:"Điện phân sodium chloride nóng chảy, sản phẩm thu được ở cathode là",o:["Khí chlorine","Sodium kim loại","Khí hydrogen","Sodium hydroxide"],a:1,x:"Điện phân NaCl nóng chảy: ở cathode (cực âm) Na+ + e– → Na, thu được sodium kim loại; ở anode 2Cl– → Cl2 + 2e–, thu được khí chlorine. Đây là phương pháp điều chế sodium trong công nghiệp."},
+{t:"D",q:"Để một thanh iron tiếp xúc với thanh copper rồi nhúng vào dung dịch sulfuric acid loãng, hiện tượng chính là",o:["Copper bị ăn mòn nhanh, iron được bảo vệ","Iron bị ăn mòn nhanh hơn, khí hydrogen thoát ra chủ yếu ở bề mặt copper","Cả hai kim loại đều không bị ăn mòn","Khí oxygen thoát ra ở bề mặt iron"],a:1,x:"Iron hoạt động mạnh hơn copper nên iron là anode bị oxi hóa: Fe → Fe2+ + 2e–. Electron chuyển sang copper (cathode), tại đó 2H+ + 2e– → H2 nên bọt khí hydrogen thoát ra chủ yếu trên bề mặt copper. Đây là ăn mòn điện hóa."}
+];
+const TOPICS={
+  E:{code:"E",name:"Chiêu Ester",icon:"🍌",desc:"Ester, chất béo, xà phòng hóa và polymer PET.",count:10},
+  A:{code:"A",name:"Chiêu Amine",icon:"🧬",desc:"Amine, amino acid, peptide và protein.",count:10},
+  D:{code:"D",name:"Chiêu Điện Hóa",icon:"⚡",desc:"Pin điện hóa, điện phân, ăn mòn và bảo vệ kim loại.",count:10},
+  M:{code:"M",name:"Đại Hội Võ Lâm",icon:"🏆",desc:"Đề tổng hợp cả ba chiêu, tối đa 30 câu.",count:30}
+};
+const BELTS=[[0,"Đai trắng"],[10,"Đai vàng"],[25,"Đai cam"],[50,"Đai xanh lá"],[100,"Đai xanh dương"],[200,"Đai nâu"],[350,"Đai đen"]];
+function beltOf(stars){let b=BELTS[0][1];for(const [need,name] of BELTS){if(stars>=need)b=name;}return b;}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmtTime(sec){sec=Math.max(0,Math.round(sec));return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}
+function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString("vi-VN")+" "+d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});}
+
+/* ================= LƯU TRỮ ================= */
+const LS_ATTEMPTS="kfhh_attempts_v1",LS_CONFIG="kfhh_config_v1",LS_STUDENT="kfhh_student_v1";
+function loadJSON(key,fallback){try{const v=localStorage.getItem(key);if(v)return JSON.parse(v);}catch(e){}return (key in MEM_STORE)?MEM_STORE[key]:fallback;}
+const MEM_STORE={};
+function saveJSON(key,val){MEM_STORE[key]=val;try{localStorage.setItem(key,JSON.stringify(val));return true;}catch(e){return false;}}
+function localAttempts(){return loadJSON(LS_ATTEMPTS,[]);}
+const DEFAULT_CONFIG={databaseURL:"https://kungfuhoahoc-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"kungfuhoahoc"};
+function getConfig(){const c=loadJSON(LS_CONFIG,null);return (c&&c.databaseURL)?c:DEFAULT_CONFIG;}
+function dbUrl(cfg){return cfg&&cfg.databaseURL?String(cfg.databaseURL).replace(/\/+$/,""):null;}
+
+/* Mã lớp trong link cho học sinh: chỉ chứa databaseURL (không mật khẩu) */
+function encodeClassCode(cfg){return btoa(unescape(encodeURIComponent(JSON.stringify({databaseURL:cfg.databaseURL,projectId:cfg.projectId||""})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function decodeClassCode(code){try{const b=code.replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent(escape(atob(b))));}catch(e){return null;}}
+(function initFromLink(){
+  const m=location.hash.match(/lop=([A-Za-z0-9\-_]+)/);
+  if(m){const cfg=decodeClassCode(m[1]);if(cfg&&cfg.databaseURL){saveJSON(LS_CONFIG,cfg);}}
+})();
+
+/* Bản ghi gọn gửi lên Firebase: khóa ngắn, không lưu chi tiết từng câu (~0,2 KB/lượt) */
+function compactAttempt(a){const r={n:a.name,c:a.cls,t:a.topic,ok:a.correct,tt:a.total,s:a.score,st:a.stars,d:a.duration,ts:a.ts};if(a.assignmentId){r.aid=a.assignmentId;r.at=(a.assignmentTitle||"").slice(0,80);}return r;}
+function expandAttempt(r){return{name:r.n||"",cls:r.c||"",topic:r.t||"M",correct:+r.ok||0,total:+r.tt||0,score:+r.s||0,stars:+r.st||0,duration:+r.d||0,ts:+r.ts||0,assignmentId:r.aid||"",assignmentTitle:r.at||""};}
+
+async function fbPushAttempt(attempt){
+  const cfg=getConfig(),base=dbUrl(cfg);
+  if(!base)return{ok:false,reason:"no-config"};
+  const res=await fetch(base+"/kungfuhoa/attempts.json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(compactAttempt(attempt))});
+  if(!res.ok)throw new Error("Firebase trả lỗi "+res.status);
+  return{ok:true};
+}
+/* Chỉ dùng REST fetch, không giữ kết nối SSE/WebSocket.
+   Giới hạn truy vấn 2000 lượt gần nhất để nhẹ băng thông. */
+async function fbFetchAttempts(limit){
+  const cfg=getConfig(),base=dbUrl(cfg);
+  if(!base)return null;
+  const url=base+"/kungfuhoa/attempts.json?orderBy=%22ts%22&limitToLast="+(limit||2000);
+  const res=await fetch(url);
+  if(!res.ok)throw new Error("Firebase trả lỗi "+res.status);
+  const data=await res.json();
+  if(!data)return[];
+  return Object.keys(data).map(k=>Object.assign({_key:k},expandAttempt(data[k]))).sort((a,b)=>a.ts-b.ts);
+}
+
+/* ================= TRẠNG THÁI ================= */
+let selectedTopic="E";
+let quiz=null,timerId=null,lastResult=null,chartAttempts=[],chartSource="local";
+
+const TEACHER_VIEWS=["teacher","chart","settings"];
+let teacherAuthed=false;
+function showView(name){
+  if(TEACHER_VIEWS.includes(name)&&!teacherAuthed){enterTeacher();return;}
+  ["home","quiz","result","ranking","pin","teacher","chart","settings"].forEach(v=>{
+    document.getElementById("view-"+v).classList.toggle("hidden",v!==name);
+  });
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="chart")loadChartData();
+  if(name==="ranking")loadRanking();
+  if(name==="teacher")loadTeacherAssignments();
+  if(name==="home"){renderMySummary();loadStudentAssignments();}
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+
+/* ================= TRANG CHỦ ================= */
+function renderTopics(){
+  document.getElementById("topicGrid").innerHTML=Object.values(TOPICS).map(t=>
+    `<button type="button" class="card topic ${t.code===selectedTopic?"selected":""}" data-topic="${t.code}">
+       <div class="icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p>
+       <p style="margin-top:8px"><span class="pill ${t.code==="M"?"pink":"sky"}">Tối đa ${t.count} câu</span></p>
+     </button>`).join("");
+  document.querySelectorAll(".topic").forEach(el=>el.addEventListener("click",()=>{selectedTopic=el.dataset.topic;renderTopics();renderSetupNote();}));
+}
+function poolFor(topic){return topic==="M"?QUESTIONS.slice():QUESTIONS.filter(q=>q.t===topic);}
+function renderSetupNote(){
+  const max=poolFor(selectedTopic).length;
+  const sel=document.getElementById("numQuestions");
+  [...sel.options].forEach(o=>{o.disabled=+o.value>max;});
+  if(+sel.value>max)sel.value=String(max>=10?10:max);
+  document.getElementById("setupNote").textContent="Chiêu "+TOPICS[selectedTopic].name+" hiện có "+max+" câu trong ngân hàng. Mỗi lượt làm, thứ tự câu hỏi và thứ tự đáp án đều được xáo trộn mới.";
+}
+function renderMode(){
+  const cfg=getConfig();
+  const pill=document.getElementById("modePill");
+  if(cfg&&cfg.databaseURL){pill.textContent="Điểm sẽ gửi về cho cô";pill.className="pill mint";}
+  else{pill.textContent="Chế độ luyện tập trên máy này";pill.className="pill pink";}
+  const st=document.getElementById("configStatus");
+  if(cfg&&cfg.databaseURL)st.innerHTML="Đã có cấu hình Firebase. Cơ sở dữ liệu: <b>"+esc(cfg.databaseURL)+"</b>. Bấm “Kiểm tra kết nối” để chắc chắn gửi điểm được.";
+}
+function renderMySummary(){
+  const name=document.getElementById("studentName").value.trim();
+  const box=document.getElementById("mySummary");
+  if(!name){box.classList.add("hidden");return;}
+  const mine=localAttempts().filter(a=>a.name.toLowerCase()===name.toLowerCase());
+  if(!mine.length){box.classList.add("hidden");return;}
+  const stars=mine.reduce((s,a)=>s+a.stars,0);
+  const avg=mine.reduce((s,a)=>s+a.score,0)/mine.length;
+  box.classList.remove("hidden");
+  box.innerHTML="Chào <b>"+esc(name)+"</b>! Em đã luyện <b>"+mine.length+" lượt</b> trên máy này, tích lũy <b>"+stars+" sao</b>, cấp đai <b>"+beltOf(stars)+"</b>, điểm trung bình <b>"+avg.toFixed(1)+"/10</b>. Cố lên nhé!";
+}
+
+/* ================= LÀM BÀI ================= */
+function buildQuiz(topic,count,onlyQuestions){
+  let pool=onlyQuestions?onlyQuestions.slice():shuffle(poolFor(topic)).slice(0,Math.min(count,poolFor(topic).length));
+  pool=shuffle(pool);
+  return pool.map(q=>{
+    const opts=q.o.map((text,i)=>({text,correct:i===q.a}));
+    return{t:q.t,q:q.q,x:q.x,options:shuffle(opts),chosen:-1,flagged:false};
+  });
+}
+let pendingAssignment=null;
+function startQuiz(onlyQuestions,assignment){
+  const name=document.getElementById("studentName").value.trim();
+  const cls=document.getElementById("studentClass").value.trim();
+  if(!name||!cls){alert("Em nhập họ tên và lớp trước khi vào luyện nhé!");showView("home");return;}
+  saveJSON(LS_STUDENT,{name,cls});
+  const count=onlyQuestions?onlyQuestions.length:+document.getElementById("numQuestions").value;
+  const minutes=+document.getElementById("timeLimit").value;
+  quiz={topic:assignment?(assignment.topic||"M"):selectedTopic,name,cls,questions:buildQuiz(selectedTopic,count,onlyQuestions),
+        assignmentId:assignment?assignment.id:"",assignmentTitle:assignment?assignment.title:"",
+        current:0,remain:assignment?assignment.minutes*60:(onlyQuestions?Math.max(5,Math.ceil(onlyQuestions.length*1.5))*60:minutes*60),
+        startedAt:Date.now(),submitted:false};
+  document.getElementById("quizTopic").textContent=assignment?assignment.title:(TOPICS[selectedTopic].name+(onlyQuestions?" · Ôn câu sai":""));
+  showView("quiz");renderQuestion();startTimer();
+}
+function startTimer(){
+  clearInterval(timerId);renderTimer();
+  timerId=setInterval(()=>{
+    if(!quiz||quiz.submitted){clearInterval(timerId);return;}
+    quiz.remain--;renderTimer();
+    if(quiz.remain<=0){clearInterval(timerId);submitQuiz(true);}
+  },1000);
+}
+function renderTimer(){
+  const el=document.getElementById("timerText");
+  el.textContent=fmtTime(quiz?quiz.remain:0);
+  el.classList.toggle("danger",!!quiz&&quiz.remain<=60);
+}
+function renderQuestion(){
+  if(!quiz)return;
+  const q=quiz.questions[quiz.current];
+  const done=quiz.questions.filter(x=>x.chosen>=0).length;
+  document.getElementById("doneText").textContent="Đã làm "+done+"/"+quiz.questions.length+" câu";
+  document.getElementById("progressBar").style.width=(done/quiz.questions.length*100)+"%";
+  document.getElementById("qCounter").textContent="Câu "+(quiz.current+1)+"/"+quiz.questions.length;
+  document.getElementById("qText").textContent=q.q;
+  document.getElementById("flagBtn").textContent=q.flagged?"⚑ Đã đánh dấu":"⚑ Đánh dấu";
+  document.getElementById("optionsBox").innerHTML=q.options.map((o,i)=>
+    `<button type="button" class="option ${q.chosen===i?"selected":""}" data-i="${i}">
+       <span class="letter">${"ABCD"[i]}</span><span>${esc(o.text)}</span></button>`).join("");
+  document.querySelectorAll(".option").forEach(el=>el.addEventListener("click",()=>{
+    q.chosen=+el.dataset.i;renderQuestion();
+  }));
+  document.getElementById("qGrid").innerHTML=quiz.questions.map((x,i)=>
+    `<button type="button" class="qnum ${x.chosen>=0?"done":""} ${i===quiz.current?"current":""} ${x.flagged?"flagged":""}" data-i="${i}">${i+1}</button>`).join("");
+  document.querySelectorAll(".qnum").forEach(el=>el.addEventListener("click",()=>{quiz.current=+el.dataset.i;renderQuestion();}));
+  document.getElementById("prevBtn").disabled=quiz.current===0;
+  document.getElementById("nextBtn").textContent=quiz.current===quiz.questions.length-1?"Câu cuối":"Câu tiếp →";
+}
+document.getElementById("prevBtn").addEventListener("click",()=>{if(quiz&&quiz.current>0){quiz.current--;renderQuestion();}});
+document.getElementById("nextBtn").addEventListener("click",()=>{if(quiz&&quiz.current<quiz.questions.length-1){quiz.current++;renderQuestion();}});
+document.getElementById("flagBtn").addEventListener("click",()=>{if(quiz){const q=quiz.questions[quiz.current];q.flagged=!q.flagged;renderQuestion();}});
+document.getElementById("quitBtn").addEventListener("click",()=>{
+  if(confirm("Em muốn thoát bài luyện này? Bài chưa nộp sẽ không được tính điểm.")){clearInterval(timerId);quiz=null;showView("home");}
+});
+document.getElementById("submitBtn").addEventListener("click",()=>{
+  if(!quiz)return;
+  const left=quiz.questions.filter(q=>q.chosen<0).length;
+  if(left>0&&!confirm("Em còn "+left+" câu chưa làm. Em vẫn muốn nộp bài chứ?"))return;
+  submitQuiz(false);
+});
+document.getElementById("startBtn").addEventListener("click",()=>startQuiz(null));
+
+async function submitQuiz(auto){
+  if(!quiz||quiz.submitted)return;
+  quiz.submitted=true;clearInterval(timerId);
+  const total=quiz.questions.length;
+  const correct=quiz.questions.filter(q=>q.chosen>=0&&q.options[q.chosen].correct).length;
+  const score=Math.round(correct/total*100)/10;
+  const duration=Math.round((Date.now()-quiz.startedAt)/1000);
+  const attempt={name:quiz.name,cls:quiz.cls,topic:quiz.topic,correct,total,score,stars:correct,duration,ts:Date.now(),assignmentId:quiz.assignmentId||"",assignmentTitle:quiz.assignmentTitle||""};
+  const all=localAttempts();all.push(attempt);saveJSON(LS_ATTEMPTS,all.slice(-500));
+  lastResult={attempt,questions:quiz.questions,auto};
+  renderResult("Đang lưu kết quả…");
+  showView("result");
+  let msg;
+  try{
+    const r=await fbPushAttempt(attempt);
+    msg=r.ok?"Đã gửi kết quả về cho cô. Cô sẽ thấy lượt làm này trong biểu đồ."
+            :"Kết quả đã lưu trên máy này (chế độ luyện tập). Khi cô gửi link kèm mã lớp, điểm sẽ tự gửi về cho cô.";
+  }catch(e){
+    msg="Chưa gửi được kết quả về cho cô ("+e.message+"). Kết quả vẫn đã lưu trên máy này, em báo cô kiểm tra cài đặt nhé.";
+  }
+  renderResult((auto?"Hết giờ, bài đã tự nộp. ":"")+msg);
+  quiz=null;
+}
+function renderResult(saveMsg){
+  if(!lastResult)return;
+  const a=lastResult.attempt;
+  document.getElementById("resultScore").textContent=a.score.toFixed(1).replace(".",",");
+  document.getElementById("resultStars").textContent="★".repeat(Math.min(a.stars,30))+(a.stars>30?" …":"");
+  const mine=localAttempts().filter(x=>x.name.toLowerCase()===a.name.toLowerCase());
+  const totalStars=mine.reduce((s,x)=>s+x.stars,0);
+  document.getElementById("resultSummary").innerHTML=
+    "Em làm đúng <b>"+a.correct+"/"+a.total+" câu</b> trong "+fmtTime(a.duration)+", nhận <b>"+a.stars+" sao</b>.<br>"+
+    "Tổng sao tích lũy trên máy này: <b>"+totalStars+" sao</b> · Cấp đai hiện tại: <b>"+beltOf(totalStars)+"</b>.";
+  document.getElementById("saveStatus").textContent=saveMsg;
+  document.getElementById("redoWrongBtn").disabled=!lastResult.questions.some(q=>!(q.chosen>=0&&q.options[q.chosen].correct));
+  renderExplain("all");
+}
+function renderExplain(filter){
+  if(!lastResult)return;
+  document.querySelectorAll(".filterBtn").forEach(b=>b.classList.toggle("yellow",b.dataset.filter===filter));
+  const items=lastResult.questions.map((q,i)=>{
+    const ok=q.chosen>=0&&q.options[q.chosen].correct;
+    if(filter==="correct"&&!ok)return"";
+    if(filter==="wrong"&&ok)return"";
+    const correctText=q.options.find(o=>o.correct).text;
+    const chosenText=q.chosen>=0?q.options[q.chosen].text:"(chưa làm)";
+    return `<div class="card" style="box-shadow:none;margin:12px 0">
+      <span class="pill ${ok?"mint":"pink"}">Câu ${i+1} · ${ok?"Đúng":"Chưa đúng"}</span>
+      <div class="qtext" style="font-size:18px">${esc(q.q)}</div>
+      <p>Em chọn: <b>${esc(chosenText)}</b><br>Đáp án đúng: <b>${esc(correctText)}</b></p>
+      <div class="explain ${ok?"":"wrong"}"><b>Giải thích:</b> ${esc(q.x)}</div></div>`;
+  }).join("");
+  document.getElementById("explainList").innerHTML=items||"<p class='muted'>Không có câu nào trong mục này. Giỏi lắm!</p>";
+}
+document.querySelectorAll(".filterBtn").forEach(b=>b.addEventListener("click",()=>renderExplain(b.dataset.filter)));
+document.getElementById("retryBtn").addEventListener("click",()=>{
+  if(lastResult&&lastResult.attempt.assignmentId){const a=assignmentsCache.find(x=>x.id===lastResult.attempt.assignmentId);if(a){startAssignment(a.id);return;}}
+  startQuiz(null);
+});
+document.getElementById("redoWrongBtn").addEventListener("click",()=>{
+  if(!lastResult)return;
+  const wrong=lastResult.questions.filter(q=>!(q.chosen>=0&&q.options[q.chosen].correct))
+    .map(q=>({t:q.t,q:q.q,x:q.x,o:q.options.map(o=>o.text),a:q.options.findIndex(o=>o.correct)}));
+  if(wrong.length)startQuiz(wrong);
+});
+
+/* ================= BIỂU ĐỒ ================= */
+function aggregate(attempts){
+  const students={};
+  attempts.forEach(a=>{
+    const key=a.name+"|"+a.cls;
+    if(!students[key])students[key]={name:a.name,cls:a.cls,attempts:[],stars:0};
+    students[key].attempts.push(a);students[key].stars+=a.stars;
+  });
+  Object.values(students).forEach(s=>{
+    s.attempts.sort((x,y)=>x.ts-y.ts);
+    s.avg=s.attempts.reduce((sum,a)=>sum+a.score,0)/s.attempts.length;
+    s.belt=beltOf(s.stars);
+  });
+  const buckets=[0,0,0,0,0];
+  attempts.forEach(a=>{
+    if(a.score<5)buckets[0]++;else if(a.score<7)buckets[1]++;else if(a.score<8)buckets[2]++;
+    else if(a.score<9)buckets[3]++;else buckets[4]++;
+  });
+  return{students:Object.values(students),buckets,
+    avg:attempts.length?attempts.reduce((s,a)=>s+a.score,0)/attempts.length:0};
+}
+function weekStart(ts){const d=new Date(ts);d.setHours(0,0,0,0);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getTime();}
+function weekly(attempts){
+  const start=weekStart(Date.now()),end=start+7*24*3600*1000,map={};
+  attempts.filter(a=>a.ts>=start&&a.ts<end).forEach(a=>{
+    const key=a.name+"|"+a.cls;
+    if(!map[key])map[key]={name:a.name,cls:a.cls,stars:0,count:0,scoreSum:0};
+    map[key].stars+=a.stars;map[key].count++;map[key].scoreSum+=a.score;
+  });
+  return Object.values(map).map(s=>({...s,avg:s.scoreSum/s.count}))
+    .sort((a,b)=>b.stars-a.stars||b.avg-a.avg);
+}
+function barChartSVG(buckets){
+  const labels=["0–<5","5–<7","7–<8","8–<9","9–10"],colors=["#ef476f","#ff9f43","#ffd23f","#06d6a0","#118ab2"];
+  const W=640,H=300,base=248,max=Math.max(1,...buckets);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ phân bố điểm">`;
+  s+=`<line x1="50" y1="${base}" x2="${W-20}" y2="${base}" stroke="#1d3557" stroke-width="3"/>`;
+  buckets.forEach((v,i)=>{
+    const bw=76,x=78+i*112,h=Math.round(v/max*180),y=base-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="12" fill="${colors[i]}" stroke="#1d3557" stroke-width="3"/>`;
+    s+=`<text x="${x+bw/2}" y="${y-10}" text-anchor="middle" font-size="22" font-weight="800" fill="#1d3557">${v}</text>`;
+    s+=`<text x="${x+bw/2}" y="${base+30}" text-anchor="middle" font-size="19" font-weight="700" fill="#1d3557">${labels[i]}</text>`;
+  });
+  s+=`<text x="50" y="28" font-size="17" fill="#5b6b82">Số lượt làm theo mốc điểm</text></svg>`;
+  return s;
+}
+function lineChartSVG(attempts){
+  if(!attempts.length)return"<p class='muted'>Học sinh này chưa có lượt làm nào.</p>";
+  const W=640,H=300,L=52,R=24,T=30,B=46,iw=W-L-R,ih=H-T-B;
+  const x=i=>attempts.length===1?L+iw/2:L+iw*i/(attempts.length-1);
+  const y=v=>T+ih-(v/10)*ih;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Đường điểm qua các lượt làm">`;
+  [0,5,10].forEach(v=>{
+    s+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#dbe5f1" stroke-width="2"/>`;
+    s+=`<text x="${L-10}" y="${y(v)+6}" text-anchor="end" font-size="16" fill="#5b6b82">${v}</text>`;
+  });
+  s+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ih}" stroke="#1d3557" stroke-width="3"/>`;
+  s+=`<line x1="${L}" y1="${T+ih}" x2="${W-R}" y2="${T+ih}" stroke="#1d3557" stroke-width="3"/>`;
+  if(attempts.length>1){
+    s+=`<polyline fill="none" stroke="#ff9f43" stroke-width="5" stroke-linejoin="round" points="${attempts.map((a,i)=>x(i)+","+y(a.score)).join(" ")}"/>`;
+  }
+  attempts.forEach((a,i)=>{
+    s+=`<circle cx="${x(i)}" cy="${y(a.score)}" r="8" fill="#ffd23f" stroke="#1d3557" stroke-width="3"/>`;
+    s+=`<text x="${x(i)}" y="${y(a.score)-16}" text-anchor="middle" font-size="16" font-weight="800" fill="#1d3557">${a.score.toFixed(1).replace(".",",")}</text>`;
+    s+=`<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="14" fill="#5b6b82">Lượt ${i+1}</text>`;
+  });
+  return s+"</svg>";
+}
+async function loadChartData(){
+  const status=document.getElementById("chartStatus");
+  status.textContent="Đang tải dữ liệu…";
+  let attempts=null,source="local",err=null;
+  try{attempts=await fbFetchAttempts(2000);if(attempts)source="firebase";}
+  catch(e){err=e;}
+  if(!attempts){attempts=localAttempts();source="local";}
+  chartAttempts=attempts;chartSource=source;
+  const clsFilter=document.getElementById("filterClass").value.trim().toLowerCase();
+  const asFilter=document.getElementById("filterAssign").value;
+  let filtered=clsFilter?attempts.filter(a=>a.cls.toLowerCase()===clsFilter):attempts;
+  if(asFilter==="__free")filtered=filtered.filter(a=>!a.assignmentId);
+  else if(asFilter)filtered=filtered.filter(a=>a.assignmentId===asFilter);
+  status.innerHTML=(source==="firebase"
+    ?"Đang xem dữ liệu chung của lớp từ Firebase (tối đa 2000 lượt gần nhất)."
+    :"Đang xem dữ liệu lưu trên máy này"+(err?" vì chưa kết nối được Firebase ("+esc(err.message)+")":" vì chưa cài đặt Firebase")+".")
+    +(clsFilter?" Đang lọc lớp <b>"+esc(clsFilter.toUpperCase())+"</b>.":"");
+  renderCharts(filtered);
+}
+function renderCharts(attempts){
+  const agg=aggregate(attempts);
+  document.getElementById("statCards").innerHTML=[
+    ["Tổng lượt làm",attempts.length],["Số học sinh",agg.students.length],
+    ["Điểm trung bình",attempts.length?agg.avg.toFixed(1).replace(".",","):"—"],
+    ["Tổng sao",attempts.reduce((s,a)=>s+a.stars,0)]
+  ].map(([label,v])=>`<div class="card" style="margin:0"><div class="muted" style="font-weight:800">${label}</div><div class="statnum">${v}</div></div>`).join("");
+  document.getElementById("distChart").innerHTML=attempts.length?barChartSVG(agg.buckets):"<p class='muted'>Chưa có lượt làm nào. Học sinh làm bài xong, biểu đồ sẽ hiện ở đây.</p>";
+  const sel=document.getElementById("studentSelect");
+  const prev=sel.value;
+  sel.innerHTML=agg.students.sort((a,b)=>a.name.localeCompare(b.name,"vi"))
+    .map(s=>`<option value="${esc(s.name+"|"+s.cls)}">${esc(s.name)} — ${esc(s.cls)}</option>`).join("");
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  renderStudentProgress(attempts);
+  const byStars=agg.students.slice().sort((a,b)=>b.stars-a.stars);
+  document.getElementById("starsTable").innerHTML=byStars.length?
+    `<table><tr><th>Học sinh</th><th>Lớp</th><th>Lượt làm</th><th>Điểm TB</th><th>Tổng sao</th><th>Cấp đai</th></tr>${
+      byStars.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cls)}</td><td>${s.attempts.length}</td><td>${s.avg.toFixed(1).replace(".",",")}</td><td>★ ${s.stars}</td><td>${s.belt}</td></tr>`).join("")}</table>`
+    :"<p class='muted' style='padding:12px'>Chưa có dữ liệu.</p>";
+  const wk=weekly(attempts);
+  document.getElementById("weekTable").innerHTML=wk.length?
+    `<table><tr><th>Hạng</th><th>Học sinh</th><th>Lớp</th><th>Sao tuần này</th><th>Lượt làm</th><th>Điểm TB</th></tr>${
+      wk.map((s,i)=>`<tr class="${i===0?"rank1":""}"><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.cls)}</td><td>★ ${s.stars}</td><td>${s.count}</td><td>${s.avg.toFixed(1).replace(".",",")}</td></tr>`).join("")}</table>`
+    :"<p class='muted' style='padding:12px'>Tuần này chưa có lượt làm nào.</p>";
+  const recent=attempts.slice().sort((a,b)=>b.ts-a.ts).slice(0,30);
+  document.getElementById("historyTable").innerHTML=recent.length?
+    `<table><tr><th>Thời gian</th><th>Học sinh</th><th>Lớp</th><th>Bài / Chiêu</th><th>Đúng</th><th>Điểm</th><th>Sao</th></tr>${
+      recent.map(a=>`<tr><td>${fmtDate(a.ts)}</td><td><b>${esc(a.name)}</b></td><td>${esc(a.cls)}</td><td>${a.assignmentTitle?esc(a.assignmentTitle):(TOPICS[a.topic]?TOPICS[a.topic].name:a.topic)}</td><td>${a.correct}/${a.total}</td><td>${a.score.toFixed(1).replace(".",",")}</td><td>★ ${a.stars}</td></tr>`).join("")}</table>`
+    :"<p class='muted' style='padding:12px'>Chưa có lượt làm nào.</p>";
+}
+function renderStudentProgress(attempts){
+  const sel=document.getElementById("studentSelect");
+  const box=document.getElementById("progressChart"),detail=document.getElementById("studentDetail");
+  if(!sel.value){box.innerHTML="<p class='muted'>Chưa có học sinh nào.</p>";detail.innerHTML="";return;}
+  const [name,cls]=sel.value.split("|");
+  const mine=attempts.filter(a=>a.name===name&&a.cls===cls).sort((a,b)=>a.ts-b.ts);
+  box.innerHTML=lineChartSVG(mine);
+  const stars=mine.reduce((s,a)=>s+a.stars,0);
+  detail.innerHTML="<p><b>"+esc(name)+"</b> ("+esc(cls)+") đã làm <b>"+mine.length+" lượt</b>, tổng <b>"+stars+" sao</b>, cấp đai <b>"+beltOf(stars)+"</b>"+
+    (mine.length?", điểm gần nhất <b>"+mine[mine.length-1].score.toFixed(1).replace(".",",")+"/10</b>":"")+".</p>";
+}
+document.getElementById("studentSelect").addEventListener("change",()=>{
+  const clsFilter=document.getElementById("filterClass").value.trim().toLowerCase();
+  renderStudentProgress(clsFilter?chartAttempts.filter(a=>a.cls.toLowerCase()===clsFilter):chartAttempts);
+});
+document.getElementById("reloadChartBtn").addEventListener("click",loadChartData);
+document.getElementById("filterClass").addEventListener("change",loadChartData);
+document.getElementById("filterAssign").addEventListener("change",loadChartData);
+
+/* ================= CÀI ĐẶT ================= */
+function parseConfig(text){
+  const cfg={};
+  ["apiKey","authDomain","databaseURL","projectId","storageBucket","messagingSenderId","appId"].forEach(k=>{
+    const m=text.match(new RegExp(k+"\\s*:\\s*[\"']([^\"']+)[\"']"));
+    if(m)cfg[k]=m[1];
+  });
+  return cfg;
+}
+document.getElementById("saveConfigBtn").addEventListener("click",()=>{
+  const cfg=parseConfig(document.getElementById("configText").value);
+  const st=document.getElementById("configStatus");
+  if(!cfg.databaseURL){
+    st.innerHTML="<b>Chưa lưu được:</b> đoạn cấu hình thiếu <b>databaseURL</b>. Cô kiểm tra đã tạo <b>Realtime Database</b> chưa, vì chưa tạo thì cấu hình sẽ không có dòng databaseURL.";
+    return;
+  }
+  const saved=saveJSON(LS_CONFIG,cfg);renderMode();
+  st.innerHTML=saved?"Đã lưu cấu hình. Cô bấm tiếp <b>“Kiểm tra kết nối”</b> để chắc chắn gửi điểm được nhé.":"Đã nhận cấu hình cho phiên mở trang này. Trình duyệt đang chặn lưu lâu dài (thường do mở file trong khung xem trước), cô bấm <b>“Kiểm tra kết nối”</b> luôn nhé; khi đưa lên GitHub Pages và mở bằng link thật, cấu hình sẽ lưu được.";
+});
+document.getElementById("testConfigBtn").addEventListener("click",async()=>{
+  const st=document.getElementById("configStatus");
+  let cfg=getConfig();
+  if(!cfg||!cfg.databaseURL){const parsed=parseConfig(document.getElementById("configText").value);if(parsed.databaseURL){cfg=parsed;saveJSON(LS_CONFIG,cfg);}}
+  if(!cfg||!cfg.databaseURL){st.innerHTML="<b>Chưa có cấu hình.</b> Cô dán firebaseConfig rồi bấm “Lưu cấu hình” trước nhé.";return;}
+  st.textContent="Đang kiểm tra kết nối…";
+  try{
+    const res=await fetch(dbUrl(cfg)+"/kungfuhoa/attempts.json?orderBy=%22%24key%22&limitToFirst=1");
+    if(res.ok){st.innerHTML="<b>Kết nối tốt!</b> Trang đọc được cơ sở dữ liệu. Cô tạo link cho học sinh ở dưới rồi gửi vào nhóm lớp là dùng được.";}
+    else if(res.status===401||res.status===403){st.innerHTML="<b>Kết nối tới Firebase được nhưng bị chặn quyền (lỗi "+res.status+").</b> Cô vào thẻ <b>“Règles”</b> trong Realtime Database, dán bộ quy tắc trong file hướng dẫn rồi bấm <b>“Publier”</b>, sau đó kiểm tra lại.";}
+    else{st.innerHTML="<b>Firebase trả lỗi "+res.status+".</b> Cô kiểm tra lại databaseURL trong cấu hình có đúng địa chỉ Realtime Database không nhé.";}
+  }catch(e){
+    st.innerHTML="<b>Không kết nối được ("+esc(e.message)+").</b> Cô kiểm tra mạng và địa chỉ databaseURL rồi thử lại nhé.";
+  }
+});
+document.getElementById("clearConfigBtn").addEventListener("click",()=>{
+  if(!confirm("Xóa cấu hình Firebase khỏi trình duyệt này? Điểm trên Firebase vẫn còn nguyên."))return;
+  localStorage.removeItem(LS_CONFIG);
+  document.getElementById("configText").value="";
+  document.getElementById("studentLink").value="";
+  renderMode();
+  document.getElementById("configStatus").textContent="Đã xóa cấu hình. Trang trở về chế độ luyện tập trên máy này.";
+});
+document.getElementById("makeLinkBtn").addEventListener("click",()=>{
+  let cfg=getConfig();const st=document.getElementById("configStatus");
+  if(!cfg||!cfg.databaseURL){const parsed=parseConfig(document.getElementById("configText").value);if(parsed.databaseURL){cfg=parsed;saveJSON(LS_CONFIG,cfg);}}
+  if(!cfg||!cfg.databaseURL){st.innerHTML="<b>Chưa tạo được link:</b> cô lưu cấu hình Firebase trước nhé.";return;}
+  const base=location.href.split("#")[0];
+  document.getElementById("studentLink").value=base+"#lop="+encodeClassCode(cfg);
+  st.innerHTML="Đã tạo link cho học sinh. Cô bấm <b>“Sao chép link”</b> rồi gửi vào nhóm lớp. Học sinh mở link, nhập họ tên và lớp là làm bài, điểm tự gửi về cho cô.";
+});
+document.getElementById("copyLinkBtn").addEventListener("click",async()=>{
+  const input=document.getElementById("studentLink");
+  if(!input.value){alert("Cô bấm “Tạo link cho học sinh” trước nhé.");return;}
+  try{await navigator.clipboard.writeText(input.value);alert("Đã sao chép link. Cô dán vào nhóm lớp để gửi cho học sinh nhé.");}
+  catch(e){input.select();document.execCommand("copy");alert("Đã sao chép link.");}
+});
+
+/* Xuất CSV sao lưu */
+function toCSV(attempts){
+  const head=["Thời gian","Họ tên","Lớp","Bài giao / Chiêu","Câu đúng","Tổng câu","Điểm","Sao","Thời gian làm (giây)"];
+  const rows=attempts.slice().sort((a,b)=>a.ts-b.ts).map(a=>[
+    new Date(a.ts).toISOString(),a.name,a.cls,a.assignmentTitle||(TOPICS[a.topic]?TOPICS[a.topic].name:a.topic),
+    a.correct,a.total,a.score,a.stars,a.duration]);
+  const cell=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  return "\ufeff"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
+}
+document.getElementById("exportCsvBtn").addEventListener("click",async()=>{
+  const st=document.getElementById("cleanupStatus");
+  st.textContent="Đang chuẩn bị file CSV…";
+  let attempts=null;
+  try{attempts=await fbFetchAttempts(10000);}catch(e){}
+  if(!attempts)attempts=localAttempts();
+  if(!attempts.length){st.textContent="Chưa có kết quả nào để xuất.";return;}
+  const blob=new Blob([toCSV(attempts)],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="kung-fu-hoa-hoc-ket-qua.csv";
+  a.click();URL.revokeObjectURL(a.href);
+  st.textContent="Đã xuất "+attempts.length+" lượt làm ra file kung-fu-hoa-hoc-ket-qua.csv. Cô lưu file này làm bản sao lưu nhé.";
+});
+/* Dọn dữ liệu cũ trên Firebase + máy này */
+document.getElementById("cleanupBtn").addEventListener("click",async()=>{
+  const st=document.getElementById("cleanupStatus");
+  const dateVal=document.getElementById("cleanupDate").value;
+  if(!dateVal){st.textContent="Cô chọn ngày trước nhé: các lượt làm trước ngày đó sẽ bị xóa.";return;}
+  const cutoff=new Date(dateVal+"T00:00:00").getTime();
+  if(!confirm("Xóa tất cả lượt làm trước ngày "+dateVal+"? Việc này không khôi phục được. Cô nên xuất CSV sao lưu trước."))return;
+  st.textContent="Đang dọn dữ liệu…";
+  let removedLocal=0,removedRemote=0,remoteNote="";
+  const before=localAttempts();
+  const kept=before.filter(a=>a.ts>=cutoff);
+  removedLocal=before.length-kept.length;
+  saveJSON(LS_ATTEMPTS,kept);
+  const cfg=getConfig(),base=dbUrl(cfg);
+  if(base){
+    try{
+      const res=await fetch(base+"/kungfuhoa/attempts.json?orderBy=%22ts%22&endAt="+(cutoff-1));
+      if(!res.ok)throw new Error("Firebase trả lỗi "+res.status);
+      const data=await res.json()||{};
+      const keys=Object.keys(data);
+      for(const k of keys){
+        const del=await fetch(base+"/kungfuhoa/attempts/"+encodeURIComponent(k)+".json",{method:"DELETE"});
+        if(del.ok)removedRemote++;
+      }
+      remoteNote=" Trên Firebase đã xóa "+removedRemote+" lượt.";
+    }catch(e){remoteNote=" Chưa xóa được trên Firebase ("+e.message+"), cô kiểm tra quy tắc quyền xóa trong hướng dẫn nhé.";}
+  }else{
+    remoteNote=" Chưa cài Firebase nên chỉ dọn dữ liệu trên máy này.";
+  }
+  st.textContent="Đã xóa "+removedLocal+" lượt trên máy này."+remoteNote;
+});
+
+
+/* ================= BÀI CÔ GIAO + GIÁO VIÊN (v4) ================= */
+let assignmentsCache=[],attemptsCache=null,editingAssignId=null,parsedCustomQuestions=null,pinMode="enter";
+
+async function fbGet(path){
+  const base=dbUrl(getConfig());if(!base)return null;
+  const res=await fetch(base+path);
+  if(!res.ok)throw new Error("Firebase trả lỗi "+res.status);
+  return res.json();
+}
+async function fbSend(path,method,body){
+  const base=dbUrl(getConfig());if(!base)throw new Error("Chưa có cấu hình Firebase");
+  const res=await fetch(base+path,{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+  if(!res.ok)throw new Error("Firebase trả lỗi "+res.status);
+  return res.json().catch(()=>null);
+}
+async function fetchAssignments(){
+  const data=await fbGet("/kungfuhoa/assignments.json");
+  if(!data)return[];
+  return Object.keys(data).map(id=>Object.assign({id},data[id])).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+}
+async function fetchAttemptsCached(force){
+  if(attemptsCache&&!force)return attemptsCache;
+  try{attemptsCache=await fbFetchAttempts(2000);}catch(e){attemptsCache=null;}
+  if(!attemptsCache)attemptsCache=localAttempts();
+  return attemptsCache;
+}
+function assignmentQuestionCount(a){return a.source==="custom"?(a.questions||[]).length:(a.count||10);}
+function assignmentTopicLabel(a){
+  if(a.source==="custom")return"Đề của cô";
+  return TOPICS[a.topic]?TOPICS[a.topic].name:a.topic;
+}
+
+/* ---- Học sinh: danh sách bài cô giao ---- */
+async function loadStudentAssignments(){
+  const box=document.getElementById("assignmentList");
+  try{
+    assignmentsCache=await fetchAssignments();
+    const attempts=await fetchAttemptsCached(false);
+    renderStudentAssignments(attempts);
+  }catch(e){
+    box.innerHTML="<p class='notice warn'>Chưa tải được danh sách bài cô giao ("+esc(e.message)+"). Em kiểm tra mạng rồi tải lại trang nhé. Trong lúc chờ, em vẫn luyện tự do ở dưới được.</p>";
+  }
+}
+function renderStudentAssignments(attempts){
+  const box=document.getElementById("assignmentList");
+  const name=document.getElementById("studentName").value.trim().toLowerCase();
+  const cls=document.getElementById("studentClass").value.trim().toLowerCase();
+  const mine=(attempts||[]).concat(localAttempts());
+  const list=assignmentsCache.filter(a=>a.published&&(!a.cls||!cls||a.cls.trim().toLowerCase()===cls));
+  if(!list.length){box.innerHTML="<p class='notice'>Hiện chưa có bài nào cô giao. Em luyện tự do ở dưới để tích sao trước nhé!</p>";return;}
+  box.innerHTML=list.map(a=>{
+    const done=mine.filter(x=>x.assignmentId===a.id&&x.name.trim().toLowerCase()===name);
+    const best=done.length?Math.max(...done.map(x=>x.score)):null;
+    const overdue=a.deadline&&Date.now()>a.deadline;
+    return `<div class="card" style="margin:12px 0">
+      <div class="row" style="align-items:center">
+        <div><h3 style="margin:0;font-size:21px">${esc(a.title)}</h3>
+        <p class="muted" style="margin:6px 0">${esc(assignmentTopicLabel(a))} · ${assignmentQuestionCount(a)} câu · ${a.minutes} phút${a.cls?" · Lớp "+esc(a.cls):""}${a.deadline?" · Hạn nộp: "+fmtDate(a.deadline):""}</p></div>
+        <span class="pill ${best!==null?"mint":(overdue?"pink":"yellow")}" style="flex:0 0 auto">${best!==null?"Đã làm · cao nhất "+best.toFixed(1).replace(".",",")+"/10":(overdue?"Đã quá hạn":"Chưa làm")}</span>
+      </div>
+      <button class="btn ${best!==null?"yellow":"primary"}" style="margin-top:10px" onclick="startAssignment('${a.id}')">${best!==null?"Làm lại bài này":"Làm bài"}</button>
+    </div>`;
+  }).join("");
+}
+function startAssignment(id){
+  const a=assignmentsCache.find(x=>x.id===id);
+  if(!a){alert("Không tìm thấy bài này, em tải lại trang nhé!");return;}
+  if(a.source==="custom"){
+    const qs=(a.questions||[]).map(q=>({t:"M",q:q.q,o:q.o,a:q.a,x:q.x||"Cô chưa ghi giải thích cho câu này, em hỏi cô trên lớp nhé!"}));
+    if(!qs.length){alert("Bài này chưa có câu hỏi, em báo cô nhé!");return;}
+    startQuiz(qs,a);
+  }else{
+    selectedTopic=a.topic||"M";
+    document.getElementById("numQuestions").value=String(Math.min(a.count||10,poolFor(selectedTopic).length));
+    startQuiz(null,a);
+  }
+}
+
+/* ---- Học sinh: xếp hạng sao ---- */
+async function loadRanking(){
+  const attempts=await fetchAttemptsCached(true);
+  const agg=aggregate(attempts);
+  const name=document.getElementById("studentName").value.trim().toLowerCase();
+  const me=agg.students.find(s=>s.name.trim().toLowerCase()===name);
+  document.getElementById("myRankSummary").innerHTML=me?
+    "Em đang có <b>★ "+me.stars+" sao</b>, cấp đai <b>"+me.belt+"</b>, đã làm <b>"+me.attempts.length+" lượt</b>, điểm trung bình <b>"+me.avg.toFixed(1).replace(".",",")+"/10</b>.":
+    "Em chưa có lượt làm nào được ghi nhận. Làm một bài cô giao hoặc luyện tự do để bắt đầu tích sao nhé!";
+  const wk=weekly(attempts);
+  document.getElementById("rankWeekTable").innerHTML=wk.length?
+    `<table><tr><th>Hạng</th><th>Học sinh</th><th>Lớp</th><th>Sao tuần này</th><th>Lượt làm</th></tr>${
+      wk.map((s,i)=>`<tr class="${i===0?"rank1":""}"><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.cls)}</td><td>★ ${s.stars}</td><td>${s.count}</td></tr>`).join("")}</table>`
+    :"<p class='muted' style='padding:12px'>Tuần này chưa có lượt làm nào.</p>";
+  const all=agg.students.slice().sort((a,b)=>b.stars-a.stars||b.avg-a.avg);
+  document.getElementById("rankAllTable").innerHTML=all.length?
+    `<table><tr><th>Hạng</th><th>Học sinh</th><th>Lớp</th><th>Tổng sao</th><th>Cấp đai</th><th>Điểm TB</th></tr>${
+      all.map((s,i)=>`<tr class="${i===0?"rank1":""}"><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.cls)}</td><td>★ ${s.stars}</td><td>${s.belt}</td><td>${s.avg.toFixed(1).replace(".",",")}</td></tr>`).join("")}</table>`
+    :"<p class='muted' style='padding:12px'>Chưa có dữ liệu xếp hạng.</p>";
+}
+document.getElementById("reloadRankBtn").addEventListener("click",loadRanking);
+
+/* ---- PIN giáo viên ---- */
+async function hashPin(pin){
+  const text="kfhh:"+pin;
+  if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+    const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  let h1=0xdeadbeef,h2=0x41c6ce57;
+  for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
+  return "fallback:"+((h2>>>0).toString(16))+((h1>>>0).toString(16));
+}
+async function enterTeacher(){
+  if(teacherAuthed){showView("teacher");return;}
+  ["home","quiz","result","ranking","pin","teacher","chart","settings"].forEach(v=>
+    document.getElementById("view-"+v).classList.toggle("hidden",v!=="pin"));
+  const st=document.getElementById("pinStatus");
+  st.textContent="Đang kiểm tra mã PIN đã được đặt chưa…";
+  try{
+    const saved=await fbGet("/kungfuhoa/settings/pinHash.json");
+    pinMode=saved?"enter":"create";
+  }catch(e){
+    pinMode="enter";
+    st.innerHTML="Chưa đọc được cài đặt trên Firebase ("+esc(e.message)+"). Cô kiểm tra đã cập nhật quy tắc Firebase bản v4 chưa nhé (mục Cài đặt sau khi vào được, hoặc file hướng dẫn v4).";
+  }
+  document.getElementById("pinTitle").textContent=pinMode==="create"?"Đặt mã PIN giáo viên":"Nhập mã PIN giáo viên";
+  document.getElementById("pinNote").textContent=pinMode==="create"?
+    "Lần đầu vào giao diện giáo viên, cô đặt mã PIN 4–8 số. Từ nay chỉ ai biết mã PIN mới giao bài và xem biểu đồ được. Cô nhớ ghi lại mã PIN nhé!":
+    "Chỉ giáo viên mới vào được phần giao bài, biểu đồ và cài đặt.";
+  document.getElementById("pinConfirmWrap").classList.toggle("hidden",pinMode!=="create");
+  if(pinMode==="create")st.textContent="";
+  document.getElementById("pinInput").value="";document.getElementById("pinConfirm").value="";
+}
+document.getElementById("pinSubmitBtn").addEventListener("click",async()=>{
+  const pin=document.getElementById("pinInput").value.trim();
+  const st=document.getElementById("pinStatus");
+  if(!/^\d{4,8}$/.test(pin)){st.textContent="Mã PIN gồm 4–8 chữ số nhé cô.";return;}
+  st.textContent="Đang kiểm tra…";
+  try{
+    const hash=await hashPin(pin);
+    if(pinMode==="create"){
+      if(pin!==document.getElementById("pinConfirm").value.trim()){st.textContent="Hai lần nhập mã PIN chưa giống nhau, cô nhập lại nhé.";return;}
+      await fbSend("/kungfuhoa/settings/pinHash.json","PUT",hash);
+    }else{
+      const saved=await fbGet("/kungfuhoa/settings/pinHash.json");
+      if(!saved){pinMode="create";enterTeacher();return;}
+      if(saved!==hash){st.textContent="Mã PIN chưa đúng, cô thử lại nhé.";return;}
+    }
+    teacherAuthed=true;
+    document.querySelectorAll(".teacher-only").forEach(el=>el.classList.remove("hidden"));
+    showView("teacher");
+  }catch(e){
+    st.innerHTML="Chưa vào được ("+esc(e.message)+"). Cô kiểm tra mạng và quy tắc Firebase bản v4 (cần mở thêm nhánh assignments và settings) rồi thử lại nhé.";
+  }
+});
+document.getElementById("teacherEntryBtn").addEventListener("click",enterTeacher);
+document.getElementById("teacherLogoutBtn").addEventListener("click",()=>{
+  teacherAuthed=false;
+  document.querySelectorAll(".teacher-only").forEach(el=>el.classList.add("hidden"));
+  showView("home");
+});
+
+/* ---- Phân tích câu hỏi cô dán / CSV ---- */
+function parseQuestionsText(text){
+  const blocks=String(text||"").split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
+  const questions=[],errors=[];
+  blocks.forEach((block,idx)=>{
+    const lines=block.split("\n").map(l=>l.trim()).filter(Boolean);
+    let q="",options=[null,null,null,null],answer=-1,explain="";
+    lines.forEach(line=>{
+      const opt=line.match(/^([A-Da-d])\s*[.)]\s*(.+)$/);
+      const ans=line.match(/^(?:đáp án|dap an|answer)\s*[:\-]?\s*([A-Da-d])\b/i);
+      const exp=line.match(/^(?:giải thích|giai thich|explanation)\s*[:\-]?\s*(.*)$/i);
+      if(ans)answer="ABCD".indexOf(ans[1].toUpperCase());
+      else if(exp)explain=exp[1];
+      else if(opt)options["ABCD".indexOf(opt[1].toUpperCase())]=opt[2];
+      else q=q?q+" "+line:line;
+    });
+    q=q.replace(/^(?:câu\s*\d+\s*[:.)]?\s*)/i,"").trim();
+    const missing=[];
+    if(!q)missing.push("thiếu nội dung câu hỏi");
+    options.forEach((o,i)=>{if(!o)missing.push("thiếu phương án "+"ABCD"[i]);});
+    if(answer<0)missing.push("thiếu dòng Đáp án");
+    if(missing.length)errors.push("Câu "+(idx+1)+": "+missing.join(", ")+".");
+    else questions.push({q,o:options,a:answer,x:explain});
+  });
+  if(!blocks.length)errors.push("Chưa có câu hỏi nào. Cô dán câu hỏi theo mẫu rồi bấm xem trước nhé.");
+  return{questions,errors};
+}
+function parseCsvQuestions(text){
+  const rows=[];let row=[],cell="",inQ=false;
+  const src=String(text||"").replace(/^\ufeff/,"");
+  for(let i=0;i<src.length;i++){
+    const c=src[i];
+    if(inQ){
+      if(c==='"'){if(src[i+1]==='"'){cell+='"';i++;}else inQ=false;}
+      else cell+=c;
+    }else if(c==='"')inQ=true;
+    else if(c===","||c===";"){row.push(cell);cell="";}
+    else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell="";}
+    else if(c!=="\r")cell+=c;
+  }
+  if(cell||row.length){row.push(cell);rows.push(row);}
+  const data=rows.filter(r=>r.some(c=>c.trim()));
+  if(data.length&&/câu hỏi|question/i.test(data[0][0]))data.shift();
+  const questions=[],errors=[];
+  data.forEach((r,idx)=>{
+    const q=(r[0]||"").trim(),options=[r[1],r[2],r[3],r[4]].map(x=>(x||"").trim());
+    const ansRaw=(r[5]||"").trim().toUpperCase();
+    const answer="ABCD".indexOf(ansRaw);
+    const missing=[];
+    if(!q)missing.push("thiếu nội dung câu hỏi");
+    options.forEach((o,i)=>{if(!o)missing.push("thiếu phương án "+"ABCD"[i]);});
+    if(answer<0)missing.push("đáp án phải là A, B, C hoặc D");
+    if(missing.length)errors.push("Dòng "+(idx+1)+": "+missing.join(", ")+".");
+    else questions.push({q,o:options,a:answer,x:(r[6]||"").trim()});
+  });
+  if(!data.length)errors.push("File CSV chưa có dòng câu hỏi nào.");
+  return{questions,errors};
+}
+function renderQuestionPreview(result){
+  const box=document.getElementById("questionPreview");
+  parsedCustomQuestions=result.errors.length?null:result.questions;
+  let html="";
+  if(result.errors.length){
+    html+="<div class='notice warn'><b>Có "+result.errors.length+" chỗ cần sửa, chưa lưu được:</b><br>"+result.errors.map(esc).join("<br>")+"</div>";
+  }
+  if(result.questions.length){
+    html+="<p><b>Đã đọc được "+result.questions.length+" câu hợp lệ:</b></p>"+result.questions.map((q,i)=>
+      `<div class="card" style="box-shadow:none;margin:10px 0"><span class="pill sky">Câu ${i+1}</span>
+       <div class="qtext" style="font-size:17px">${esc(q.q)}</div>
+       <p>${q.o.map((o,j)=>("ABCD"[j]+". "+esc(o)+(j===q.a?" <b>(đáp án đúng)</b>":""))).join("<br>")}</p>
+       ${q.x?"<div class='explain'><b>Giải thích:</b> "+esc(q.x)+"</div>":"<p class='muted small'>Chưa có giải thích.</p>"}</div>`).join("");
+  }
+  box.innerHTML=html;
+}
+document.getElementById("previewQuestionsBtn").addEventListener("click",()=>{
+  renderQuestionPreview(parseQuestionsText(document.getElementById("asQuestionsText").value));
+});
+document.getElementById("asCsvFile").addEventListener("change",ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>renderQuestionPreview(parseCsvQuestions(String(reader.result||"")));
+  reader.onerror=()=>{document.getElementById("questionPreview").innerHTML="<p class='notice warn'>Chưa đọc được file CSV, cô thử lại nhé.</p>";};
+  reader.readAsText(file,"UTF-8");
+});
+document.getElementById("asSource").addEventListener("change",ev=>{
+  document.getElementById("bankSourceBox").classList.toggle("hidden",ev.target.value!=="bank");
+  document.getElementById("customSourceBox").classList.toggle("hidden",ev.target.value!=="custom");
+});
+
+/* ---- Giáo viên: quản lý bài giao ---- */
+async function loadTeacherAssignments(){
+  const st=document.getElementById("teacherStatus");
+  st.textContent="Đang tải danh sách bài đã giao…";
+  try{
+    assignmentsCache=await fetchAssignments();
+    const attempts=await fetchAttemptsCached(true);
+    renderTeacherAssignments(attempts);
+    st.textContent=assignmentsCache.length?"Cô đang có "+assignmentsCache.length+" bài giao. Bài đang đăng sẽ hiện cho học sinh trong mục “Bài cô giao”.":
+      "Chưa có bài giao nào. Cô bấm “+ Tạo bài giao mới” để giao bài đầu tiên nhé!";
+    const sel=document.getElementById("filterAssign");
+    const prev=sel.value;
+    sel.innerHTML='<option value="">Tất cả bài + luyện tự do</option><option value="__free">Chỉ luyện tự do</option>'+
+      assignmentsCache.map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join("");
+    if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  }catch(e){
+    st.innerHTML="Chưa tải được danh sách bài giao ("+esc(e.message)+"). Cô kiểm tra đã cập nhật quy tắc Firebase bản v4 chưa nhé.";
+  }
+}
+function renderTeacherAssignments(attempts){
+  const box=document.getElementById("teacherAssignList");
+  if(!assignmentsCache.length){box.innerHTML="";return;}
+  box.innerHTML=assignmentsCache.map(a=>{
+    const subs=(attempts||[]).filter(x=>x.assignmentId===a.id).sort((x,y)=>y.ts-x.ts);
+    const students=[...new Set(subs.map(x=>x.name+"|"+x.cls))];
+    return `<div class="card" style="margin:12px 0;box-shadow:none">
+      <div class="row" style="align-items:center">
+        <div><h3 style="margin:0;font-size:20px">${esc(a.title)}</h3>
+        <p class="muted" style="margin:6px 0">${esc(assignmentTopicLabel(a))} · ${assignmentQuestionCount(a)} câu · ${a.minutes} phút${a.cls?" · Lớp "+esc(a.cls):" · Mọi lớp"}${a.deadline?" · Hạn nộp: "+fmtDate(a.deadline):""}</p></div>
+        <span class="pill ${a.published?"mint":"pink"}" style="flex:0 0 auto">${a.published?"Đang đăng":"Đã ẩn"}</span>
+      </div>
+      <p style="margin:8px 0"><b>${students.length} học sinh đã nộp</b> (${subs.length} lượt làm)${subs.length?": "+subs.slice(0,10).map(x=>esc(x.name)+" ("+esc(x.cls)+") "+x.score.toFixed(1).replace(".",",")+"/10").join(" · ")+(subs.length>10?" · …":""):""}</p>
+      <div class="row">
+        <button class="btn small yellow" onclick="editAssignment('${a.id}')">Sửa</button>
+        <button class="btn small" onclick="togglePublish('${a.id}')">${a.published?"Ẩn bài":"Đăng bài"}</button>
+        <button class="btn small red" onclick="deleteAssignment('${a.id}')">Xóa</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+function openAssignForm(a){
+  editingAssignId=a?a.id:null;parsedCustomQuestions=null;
+  document.getElementById("assignFormCard").classList.remove("hidden");
+  document.getElementById("assignFormTitle").textContent=a?"Sửa bài giao":"Tạo bài giao mới";
+  document.getElementById("asTitle").value=a?a.title:"";
+  document.getElementById("asClass").value=a?(a.cls||""):"";
+  document.getElementById("asDeadline").value=a&&a.deadline?new Date(a.deadline-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):"";
+  document.getElementById("asMinutes").value=String(a?a.minutes:15);
+  document.getElementById("asSource").value=a?a.source:"bank";
+  document.getElementById("asTopic").value=a&&a.topic?a.topic:"E";
+  document.getElementById("asCount").value=String(a&&a.count?a.count:10);
+  document.getElementById("asPublished").checked=a?!!a.published:true;
+  document.getElementById("asQuestionsText").value=a&&a.source==="custom"?(a.questions||[]).map(q=>
+    q.q+"\n"+q.o.map((o,i)=>"ABCD"[i]+". "+o).join("\n")+"\nĐáp án: "+"ABCD"[q.a]+(q.x?"\nGiải thích: "+q.x:"")).join("\n\n"):"";
+  document.getElementById("questionPreview").innerHTML="";
+  document.getElementById("assignFormStatus").textContent="";
+  document.getElementById("asSource").dispatchEvent(new Event("change"));
+  document.getElementById("assignFormCard").scrollIntoView({behavior:"smooth"});
+}
+function editAssignment(id){const a=assignmentsCache.find(x=>x.id===id);if(a)openAssignForm(a);}
+async function togglePublish(id){
+  const a=assignmentsCache.find(x=>x.id===id);if(!a)return;
+  try{await fbSend("/kungfuhoa/assignments/"+encodeURIComponent(id)+"/published.json","PUT",!a.published);loadTeacherAssignments();}
+  catch(e){alert("Chưa đổi được trạng thái đăng bài ("+e.message+").");}
+}
+async function deleteAssignment(id){
+  const a=assignmentsCache.find(x=>x.id===id);if(!a)return;
+  if(!confirm("Xóa bài giao “"+a.title+"”? Học sinh sẽ không thấy bài này nữa. Điểm đã nộp vẫn còn trong biểu đồ."))return;
+  try{await fbSend("/kungfuhoa/assignments/"+encodeURIComponent(id)+".json","DELETE");loadTeacherAssignments();}
+  catch(e){alert("Chưa xóa được bài giao ("+e.message+").");}
+}
+document.getElementById("newAssignBtn").addEventListener("click",()=>openAssignForm(null));
+document.getElementById("reloadAssignBtn").addEventListener("click",loadTeacherAssignments);
+document.getElementById("cancelAssignBtn").addEventListener("click",()=>{
+  document.getElementById("assignFormCard").classList.add("hidden");editingAssignId=null;
+});
+document.getElementById("saveAssignBtn").addEventListener("click",async()=>{
+  const st=document.getElementById("assignFormStatus");
+  const title=document.getElementById("asTitle").value.trim();
+  if(!title){st.textContent="Cô đặt tên bài trước nhé.";return;}
+  const source=document.getElementById("asSource").value;
+  const data={title,cls:document.getElementById("asClass").value.trim(),
+    deadline:document.getElementById("asDeadline").value?new Date(document.getElementById("asDeadline").value).getTime():0,
+    minutes:+document.getElementById("asMinutes").value,source,
+    published:document.getElementById("asPublished").checked,
+    createdAt:editingAssignId?(assignmentsCache.find(x=>x.id===editingAssignId)||{}).createdAt||Date.now():Date.now()};
+  if(source==="bank"){
+    data.topic=document.getElementById("asTopic").value;
+    data.count=Math.min(+document.getElementById("asCount").value,poolFor(data.topic).length);
+  }else{
+    const result=parsedCustomQuestions?{questions:parsedCustomQuestions,errors:[]}:
+      parseQuestionsText(document.getElementById("asQuestionsText").value);
+    if(result.errors.length||!result.questions.length){
+      renderQuestionPreview(result);
+      st.textContent="Câu hỏi còn chỗ cần sửa ở phần xem trước phía trên, cô sửa xong rồi lưu lại nhé.";
+      return;
+    }
+    data.questions=result.questions;
+  }
+  st.textContent="Đang lưu bài giao…";
+  try{
+    if(editingAssignId)await fbSend("/kungfuhoa/assignments/"+encodeURIComponent(editingAssignId)+".json","PUT",data);
+    else await fbSend("/kungfuhoa/assignments.json","POST",data);
+    document.getElementById("assignFormCard").classList.add("hidden");
+    editingAssignId=null;
+    await loadTeacherAssignments();
+    document.getElementById("teacherStatus").textContent="Đã lưu bài giao “"+title+"”"+(data.published?". Học sinh mở link sẽ thấy bài trong mục “Bài cô giao”.":". Bài đang ẩn, cô bấm “Đăng bài” khi muốn học sinh thấy.");
+  }catch(e){
+    st.innerHTML="Chưa lưu được bài giao ("+esc(e.message)+"). Cô kiểm tra mạng và quy tắc Firebase bản v4 rồi thử lại nhé.";
+  }
+});
+document.getElementById("copyRulesBtn").addEventListener("click",async()=>{
+  const text=document.getElementById("rulesBox").textContent;
+  try{await navigator.clipboard.writeText(text);alert("Đã sao chép quy tắc. Cô dán vào thẻ “Règles” trong Firebase rồi bấm “Publier” nhé.");}
+  catch(e){alert("Cô bôi đen bộ quy tắc trên trang rồi sao chép thủ công nhé.");}
+});
+["studentName","studentClass"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{
+  saveJSON(LS_STUDENT,{name:document.getElementById("studentName").value.trim(),cls:document.getElementById("studentClass").value.trim()});
+  if(assignmentsCache.length)fetchAttemptsCached(false).then(renderStudentAssignments);
+}));
+
+
+/* ================= KHỞI TẠO ================= */
+(function init(){
+  const stu=loadJSON(LS_STUDENT,null);
+  if(stu){document.getElementById("studentName").value=stu.name||"";document.getElementById("studentClass").value=stu.cls||"";}
+  ["studentName","studentClass"].forEach(id=>document.getElementById(id).addEventListener("input",renderMySummary));
+  document.getElementById("numQuestions").addEventListener("change",renderSetupNote);
+  renderTopics();renderSetupNote();renderMode();renderMySummary();loadStudentAssignments();
+  if(new URLSearchParams(location.search).get("gv")==="1")enterTeacher();
+})();
+</script>
+</body>
+</html>
